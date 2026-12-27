@@ -52,6 +52,8 @@ for (const file of html) {
   if (!/<title>[^<]{3,}<\/title>/.test(text)) problems.push(`${page}: missing <title>`);
   if (!/<meta name="description" content="[^"]{20,}"/.test(text)) problems.push(`${page}: missing meta description`);
   if (!is404 && !/<link rel="canonical" href="https:\/\/aaravjit\.github\.io\//.test(text)) problems.push(`${page}: missing canonical URL`);
+  const preview = /<meta property="og:image" content="https:\/\/aaravjit\.github\.io([^"]+)"/.exec(text)?.[1];
+  if (preview ? !resolve(preview) : !is404 && !page.startsWith('/resume/')) problems.push(`${page}: missing link-preview image ${preview ?? ''}`);
   const h1 = (text.match(/<h1[\s>]/g) ?? []).length;
   if (h1 !== 1) problems.push(`${page}: expected one <h1>, found ${h1}`);
   for (const m of text.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) problems.push(`${page}: <img> without alt`);
