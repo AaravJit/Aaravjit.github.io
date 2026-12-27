@@ -67,8 +67,10 @@ export const education: readonly (TimelineRecord & { program: string; coursework
     startLabel: 'Fall 2026',
     end: null,
     summary: 'Associate degree program in progress. No degree has been conferred.',
-    coursework: ['Introduction to Networks', 'Switching, Routing, and Wireless Essentials', 'Network Systems Administration', 'Network Security Fundamentals'],
-    source: 'Enrollment for Fall 2026 confirmed by Aarav (2026-11-13). Only the term is recorded, so no month is claimed.',
+    coursework: ['CISN 340 Introduction to Networks', 'CISN 341 Switching, Routing, and Wireless Essentials', 'CISN 300 Network Systems Administration (Windows Server 2019)', 'CISS 310 Network Security Fundamentals'],
+    // Enrollment only. Don't call these completed until Aarav confirms the final grades.
+    note: 'Courses taken in Fall 2026. Final grades are not confirmed here yet.',
+    source: 'Enrollment for Fall 2026 confirmed by Aarav (2026-11-13), course numbers 2026-12-27; titles from the 2026-2027 ARC catalog. Only the term is recorded, so no month is claimed.',
   },
   {
     id: 'csus',

@@ -37,6 +37,8 @@ export interface ResumeVariant {
   /** Put work experience above projects when it is the stronger match for the role. */
   experienceFirst?: boolean;
   skills: readonly { label: string; items: string }[];
+  /** Work on my own machines, printed under a heading that says so. Never employment. */
+  handsOn?: readonly string[];
   projects: readonly string[];
   file: string;
 }
@@ -122,7 +124,8 @@ export const resumeVariants: readonly ResumeVariant[] = [
       { title: 'CI that blocks a bad deploy', detail: 'Types, lint, tests, links and résumé freshness checked on every change here.', href: '/work/#portfolio' },
     ],
     skills: [
-      { label: 'Linux and OS', items: 'Arch Linux, systemd, journalctl, pacman, Bash; Windows 10/11, PowerShell (basic)' },
+      { label: 'Linux and OS', items: 'Fedora Linux (primary), Arch Linux, systemd, journalctl, pacman; Windows 10/11, PowerShell (basic)' },
+      { label: 'Personal systems', items: 'UEFI and Secure Boot, fstab and NTFS mounts, Mesa/RADV/Vulkan validation, CoolerControl, sysfs' },
       { label: 'Backend and data', items: 'PostgreSQL, row-level security, Supabase (Auth, Edge Functions, Storage), PostGIS, Stripe webhooks' },
       { label: 'Languages', items: 'Bash, Python, TypeScript, SQL' },
       { label: 'Tooling', items: 'Git, GitHub Actions, Vitest, pgTAP, Vercel, AI coding agents (Claude Code, Codex)' },
@@ -160,24 +163,30 @@ export const resumeVariants: readonly ResumeVariant[] = [
     short: 'IT support',
     label: 'IT and technical support',
     headline: 'Entry-Level IT Support | Cybersecurity and Networking Student',
-    summary: 'Cybersecurity and Information Assurance student seeking a first IT support role. Hands-on with Windows and Linux troubleshooting, PC building and hardware configuration. Two-plus years of customer-facing, high-volume retail work built clear communication, accuracy under time pressure and disciplined escalation.',
+    summary: 'Cybersecurity and Information Assurance student seeking a first IT support role. Personal hands-on experience with Windows and Linux setup, PC assembly and hardware troubleshooting. Two-plus years of customer-facing, high-volume retail work built clear communication, accuracy under time pressure and disciplined escalation.',
     pitch: 'Looking for a first IT support role. I troubleshoot Windows, Linux and PC hardware, and I spent two-plus years solving problems face to face with customers.',
     evidence: [
-      { title: 'Windows, Linux and PC hardware', detail: 'Setup, drivers, storage, memory, accounts, services and logs.', href: '/skills/#practice' },
+      { title: 'Windows, Linux and PC hardware', detail: 'Installs, firmware, drivers, storage, cooling and services on my own machines.', href: '/skills/#practice' },
       { title: 'Two-plus years with customers', detail: 'Order problems, substitutions and handoffs at Walmart and Target.', href: '/timeline/#work' },
       { title: 'Bugs traced to the cause', detail: 'Symptom, cause, fix and result, written up from my own machines.', href: '/skills/#cases' },
       { title: 'Documentation people can follow', detail: 'Install, restore and health-check guides for the Linux installer.', href: 'https://github.com/AaravJit/aarav-hyprland/blob/main/docs/INSTALL.md' },
     ],
     experienceFirst: true,
     skills: [
-      { label: 'Operating systems', items: 'Windows 10/11, Arch Linux, Linux command line, PowerShell (foundational)' },
-      { label: 'Troubleshooting', items: 'PC building and hardware, software installation, GPU drivers, storage and memory diagnostics, user accounts and permissions, network connectivity' },
+      { label: 'Operating systems', items: 'Fedora Linux (primary), Arch Linux, Windows 10/11, Linux command line, PowerShell (foundational)' },
+      { label: 'Troubleshooting', items: 'PC hardware, software installation, drivers, storage and memory, accounts and permissions, connectivity' },
       { label: 'Services and logs', items: 'systemd, journalctl, Event Viewer, Task Manager, Device Manager' },
       { label: 'Networking', items: 'TCP/IP, IPv4 addressing, DNS, DHCP, ICMP, common ports, Ethernet, Wi-Fi (fundamentals)' },
       { label: 'Support', items: 'Customer communication, written documentation, prioritizing under time pressure, escalation' },
       { label: 'Tools', items: 'Bash, Python, Git, GitHub' },
     ],
-    projects: ['aarav-hyprland', 'wrenchai', 'pathway'],
+    handsOn: [
+      'Assembled and upgraded a desktop PC (Ryzen 5 5600X, Radeon RX 9070 XT, NVMe and SATA SSDs) and configured its cooling.',
+      'Installed Windows 11, then migrated to Fedora Linux; configured UEFI and Secure Boot.',
+      'Validated AMD graphics drivers (Mesa, RADV, Vulkan); set up persistent fstab mounts and NTFS access under Linux.',
+      'Managed system services, configured monitoring and fans in CoolerControl, and troubleshot USB power and wakeup through sysfs.',
+    ],
+    projects: ['aarav-hyprland', 'wrenchai'],
     file: 'aarav-jit-resume-it-support.pdf',
   },
   {
@@ -197,7 +206,7 @@ export const resumeVariants: readonly ResumeVariant[] = [
     skills: [
       { label: 'Security', items: 'Row-level security, SECURITY DEFINER function hardening, threat modeling, webhook signature verification, rate limiting, secrets handling' },
       { label: 'Data and backend', items: 'PostgreSQL, Supabase, PostGIS, pgTAP' },
-      { label: 'Systems', items: 'Linux (Arch, systemd, journalctl), Windows 10/11, Bash, Python' },
+      { label: 'Systems', items: 'Linux (Fedora, Arch, systemd, journalctl), Windows 10/11, UEFI and Secure Boot, Bash, Python' },
       { label: 'Networking', items: 'TCP/IP, DNS, DHCP, ICMP, network security (fundamentals)' },
     ],
     projects: ['roadping', 'pull-up', 'pathway'],
@@ -209,7 +218,7 @@ export const resumeVariants: readonly ResumeVariant[] = [
 export const generalEvidence: readonly Highlight[] = [
   { title: 'Linux installer, run on two machines', detail: 'Hardware detection, dry run, checksummed backup and restore.', href: '/projects/aarav-hyprland/' },
   { title: '262 of 262 database checks', detail: 'Pull Up’s access rules, tested on hosted staging in October 2026.', href: '/projects/pull-up/#testing' },
-  { title: 'Windows, Linux and PC hardware', detail: 'Setup, drivers, storage, accounts, services and logs.', href: '/skills/#practice' },
+  { title: 'Windows, Linux and PC hardware', detail: 'Installs, firmware, drivers, storage and cooling on my own machines.', href: '/skills/#practice' },
   { title: 'Two-plus years with customers', detail: 'High-volume order fulfillment at Walmart and Target.', href: '/timeline/#work' },
 ];
 

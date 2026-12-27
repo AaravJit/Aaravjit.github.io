@@ -7,6 +7,8 @@ Notable changes to the portfolio. Dates are in America/Los_Angeles.
 ### Content
 - Walmart is now July 2024 to December 2026, stored to the day, with past-tense descriptions on every page and résumé. Regression tests hold the dates, the fixed duration and the wording.
 - Home page: one hero with evidence beside it, four featured projects told as problem, part, solution and result, a practical IT section and résumé downloads. Role views change the picture, evidence, skills and project order.
+- Practical IT section covers Fedora Linux as the primary system, the current desktop, firmware, drivers, storage, monitoring and USB power, all labeled as personal hands-on work. The IT support résumé gains a section with the same label.
+- Fall 2026 courses are listed by number, without claiming completion.
 - Recruiter page leads with a one-screen overview; role details open on request and the old deep links open the right one. Prints as one page.
 - One AI disclosure sentence with a link to the full explanation, instead of a disclaimer on every page.
 - Case studies open with a four-part summary and gain a section menu, real Pull Up simulator captures, a RoadPing diagram drawn to scale and what the Hyprland restore step can't undo. Absolute claims were checked against the repositories and qualified.

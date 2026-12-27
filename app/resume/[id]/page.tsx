@@ -78,6 +78,13 @@ export default async function ResumePage({ params }: { params: Promise<{ id: str
           <ul className={styles.skills}>{variant.skills.map((s) => <li key={s.label}><b>{s.label}:</b> {s.items}</li>)}</ul>
         </section>
 
+        {variant.handsOn && (
+          <section aria-labelledby="r-hands-on">
+            <h2 id="r-hands-on">Personal Hands-On IT Experience</h2>
+            <ul>{variant.handsOn.map((item) => <li key={item}>{item}</li>)}</ul>
+          </section>
+        )}
+
         {variant.experienceFirst ? <>{experience}{projects}</> : <>{projects}{experience}</>}
 
         <section aria-labelledby="r-education">
@@ -85,7 +92,7 @@ export default async function ResumePage({ params }: { params: Promise<{ id: str
           <div className={styles.entry}>
             <p className={styles.row}><b>{arc.organization}, {arc.location}</b><span>{range(arc)}</span></p>
             <p>{arc.program}</p>
-            {arc.coursework && <p className={styles.sub}>Program coursework: {arc.coursework.join('; ')}</p>}
+            {arc.coursework && <p className={styles.sub}>Fall 2026 courses, grades pending: {arc.coursework.join('; ')}</p>}
           </div>
           <div className={styles.entry}>
             <p className={styles.row}><b>{csus.organization}</b><span>Prior coursework</span></p>

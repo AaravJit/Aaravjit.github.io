@@ -6,19 +6,33 @@ export type Basis = 'project' | 'hands-on' | 'coursework' | 'work';
 
 export const basisLabels: Record<Basis, string> = {
   project: 'Project',
-  'hands-on': 'My own machines',
+  'hands-on': 'Personal, hands-on',
   coursework: 'Coursework',
   work: 'Retail work',
 };
 
 export const practice: readonly { area: string; detail: string; basis: Basis; link?: { label: string; href: string } }[] = [
-  { area: 'Operating systems', detail: 'Installed and configured Arch Linux on a Ryzen and NVIDIA desktop and an HP OmniBook laptop. Set up and troubleshoot Windows 10 and 11.', basis: 'hands-on', link: { label: 'Linux installer', href: '/projects/aarav-hyprland/' } },
-  { area: 'PC hardware', detail: 'PC building, GPU drivers, and storage and memory diagnostics.', basis: 'hands-on' },
+  { area: 'Operating systems', detail: 'Fedora Linux is my primary system, after moving from Windows 11 in December 2026. Before that I configured Arch Linux and Hyprland on a desktop and a laptop.', basis: 'hands-on', link: { label: 'Arch installer', href: '/projects/aarav-hyprland/' } },
+  { area: 'PC hardware', detail: 'PC assembly, component upgrades and cooling configuration.', basis: 'hands-on' },
+  { area: 'Installation and firmware', detail: 'Windows 11 installation, Linux migration, and UEFI and Secure Boot configuration.', basis: 'hands-on' },
+  { area: 'Drivers and storage', detail: 'AMD graphics driver validation (Mesa, RADV and Vulkan), persistent mounts with fstab, and NTFS storage access under Linux.', basis: 'hands-on' },
+  { area: 'Monitoring and power', detail: 'Hardware monitoring and fan configuration with CoolerControl. USB device power and wakeup troubleshooting through Linux sysfs.', basis: 'hands-on' },
   { area: 'Services and logs', detail: 'systemd units, drop-ins and a health-check script that reports failed services; journalctl and Event Viewer when something won’t start.', basis: 'project', link: { label: 'hypr-health', href: 'https://github.com/AaravJit/aarav-hyprland/blob/main/scripts/hypr-health' } },
   { area: 'Networking', detail: 'TCP/IP, IPv4 addressing, DNS, DHCP and ICMP fundamentals, and connectivity troubleshooting.', basis: 'coursework' },
   { area: 'Access control', detail: 'User accounts and permissions, plus database rules that decide which user can read which row, with tests.', basis: 'project', link: { label: 'Row-level security', href: '/decisions/#rls-in-database' } },
   { area: 'Customer communication', detail: 'Resolved order problems and explained substitutions in person, in a high-volume store.', basis: 'work', link: { label: 'Work history', href: '/timeline/#work' } },
   { area: 'Documentation and escalation', detail: 'Followed store procedures and escalated what needed a manager. Write install guides, decision records and troubleshooting notes for my own projects.', basis: 'work', link: { label: 'Notes', href: '/notes/' } },
+];
+
+/** The desktop the hands-on items above were done on, as listed by me in December 2026. */
+export const desktop: readonly string[] = [
+  'AMD Ryzen 5 5600X',
+  'MSI X370 Gaming Pro Carbon',
+  'AMD Radeon RX 9070 XT',
+  '32 GB DDR4',
+  'Multiple NVMe and SATA SSDs',
+  '850 W power supply',
+  '360 mm AIO liquid cooler',
 ];
 
 /** Real problems from my projects, in the shape of a support ticket. */

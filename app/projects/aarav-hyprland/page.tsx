@@ -162,7 +162,7 @@ export default function HyprlandCaseStudy() {
           id: 'testing', label: 'Validation', title: 'How it was tested',
           body: <>
             <ul className="checklist">
-              <li>Installed and used on my NVIDIA desktop and HP OmniBook.</li>
+              <li>Installed and used on my desktop, with an NVIDIA card at the time, and my HP OmniBook.</li>
               <li>Every install renders and validates in a dry run before anything is written.</li>
               <li>Backup and restore re-run for this page in a throwaway home directory (December 2026): after installing the Intel laptop profile and restoring, the original files were byte-identical, and a deliberately altered backup was refused.</li>
               <li>Two JSON hardware fixtures (<a href={file('tests/fixtures/intel-laptop.json')} {...external}>Intel laptop</a>, <a href={file('tests/fixtures/amd-laptop.json')} {...external}>AMD laptop</a>) render and validate profiles for hardware I don’t own.</li>
@@ -184,6 +184,7 @@ export default function HyprlandCaseStudy() {
               <div className="screen terminal"><ShotImage shot={{ src: 'hyprland-terminal', alt: 'Terminal running fastfetch: Arch Linux, Hyprland 0.56.1, a 3440 by 1440 display, AMD Ryzen 5 5600X and NVIDIA GeForce RTX 4060' }} sizes="(max-width: 960px) calc(100vw - 32px), 860px" /></div>
               <figcaption>The same machine in fastfetch. Kitty takes its colors from the wallpaper through Matugen, and this site’s green comes from the same palette.</figcaption>
             </figure>
+            <p>These captures show my earlier Arch setup. My primary system has been Fedora Linux since December 2026.</p>
             <p>The repository is the reference for how I structure safe, repeatable system changes.</p>
           </>,
         },

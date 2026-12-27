@@ -59,7 +59,7 @@ export default function TimelinePage() {
                   <h3>{record.organization}</h3>
                   <p className="org">{record.program}</p>
                   <p>{record.summary}</p>
-                  {record.coursework && <><p><strong>Program coursework:</strong></p><ul>{record.coursework.map((c) => <li key={c}>{c}</li>)}</ul></>}
+                  {record.coursework && <><p><strong>Fall 2026 courses:</strong></p><ul>{record.coursework.map((c) => <li key={c}>{c}</li>)}</ul></>}
                   {record.note && <p className="small muted">{record.note}</p>}
                 </div>
               </li>

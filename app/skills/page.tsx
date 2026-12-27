@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import SkillsExplorer from '../../components/SkillsExplorer';
 import { external, PageHead } from '../../components/ui';
-import { basisLabels, cases, practice } from '../../data/practice';
+import { basisLabels, cases, desktop, practice } from '../../data/practice';
 import { levelLabels, roadmap, type Level } from '../../data/skills';
 import { pageMeta } from '../../lib/meta';
 
@@ -21,7 +21,8 @@ export default function SkillsPage() {
         <section aria-labelledby="practice" className="split skills-section">
           <div className="section-head">
             <h2 id="practice">Practical IT experience</h2>
-            <p>From my own machines, projects, coursework and retail work. I haven’t held a professional IT job yet.</p>
+            <p>Personal hands-on work, projects, coursework and retail. None of it is professional IT employment.</p>
+            <p className="small"><b>My desktop:</b> {desktop.join(', ')}.</p>
           </div>
           <dl className="rows">
             {practice.map((item) => (

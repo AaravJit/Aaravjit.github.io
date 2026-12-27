@@ -19,7 +19,7 @@ export const metadata = pageMeta({
 const roles = recruiterRoleOrder.map((id) => resumeVariants.find((v) => v.id === id)!);
 
 const skills: readonly [string, string][] = [
-  ['Support', 'Windows 10/11 and Arch Linux setup and troubleshooting, PC building, drivers, storage and memory, accounts and permissions'],
+  ['Support', 'Personal hands-on work: Fedora and Arch Linux, Windows 10/11, PC assembly and upgrades, UEFI and Secure Boot, AMD graphics drivers, fstab and NTFS storage'],
   ['Systems', 'Bash, Python, systemd services, logs, backup and restore, GitHub Actions'],
   ['Networking', 'TCP/IP, IPv4 addressing, DNS, DHCP and ICMP fundamentals'],
   ['Security', 'Postgres row-level security, access-control testing, location-privacy threat modeling'],

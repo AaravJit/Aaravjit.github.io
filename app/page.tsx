@@ -25,7 +25,7 @@ export const metadata = pageMeta({
   path: '/',
 });
 
-const terminal = { src: 'hyprland-terminal', alt: 'Terminal on Aarav’s desktop showing Arch Linux, Hyprland, an AMD Ryzen 5 5600X, an NVIDIA GeForce RTX 4060 and 32 GB of memory' } as const;
+const terminal = { src: 'hyprland-terminal', alt: 'Terminal on Aarav’s desktop showing an earlier setup: Arch Linux, Hyprland, an AMD Ryzen 5 5600X, an NVIDIA GeForce RTX 4060 and 32 GB of memory' } as const;
 
 const bands = decisions.find((d) => d.excerpt?.code.includes('distance_band_for'))!;
 
@@ -38,7 +38,7 @@ const splitPitch = (pitch: string) => {
 const TerminalShot = () => (
   <figure className="visual hero-visual">
     <div className="screen terminal"><ShotImage shot={terminal} eager sizes="(max-width: 960px) calc(100vw - 32px), 620px" /></div>
-    <figcaption>My Arch Linux desktop, running the setup <Link href="/projects/aarav-hyprland/">my installer</Link> builds.</figcaption>
+    <figcaption>My earlier Arch Linux desktop, set up with <Link href="/projects/aarav-hyprland/">my installer</Link>. I now run Fedora Linux.</figcaption>
   </figure>
 );
 

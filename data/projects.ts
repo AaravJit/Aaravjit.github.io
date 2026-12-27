@@ -96,7 +96,7 @@ export const projects: readonly Project[] = [
       problem: 'One desktop setup, two very different machines. A config copied from one broke on the other.',
       contribution: 'Designed the installer, hardware detection and restore model, then installed and debugged it on both machines.',
       solution: 'Detect the hardware, render a config for it, validate every file in a dry run, back up, then install.',
-      result: 'One repository installs on both my NVIDIA desktop and my HP OmniBook laptop.',
+      result: 'One repository installed on both my desktop, with an NVIDIA card at the time, and my HP OmniBook laptop.',
     },
     repository: 'https://github.com/AaravJit/aarav-hyprland',
     repositoryVisibility: 'public',

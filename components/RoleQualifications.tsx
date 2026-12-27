@@ -13,6 +13,7 @@ export default function RoleQualifications({ variant, withProjects = false }: { 
     <div className="role">
       <dl className="rows">
         {variant.skills.map((skill) => <div key={skill.label}><dt>{skill.label}</dt><dd>{skill.items}</dd></div>)}
+        {withProjects && variant.handsOn && <div><dt>Personal hands-on IT</dt><dd>{variant.handsOn.join(' ')}</dd></div>}
         {withProjects && variant.projects.map((slug) => {
           const project = resumeProjects[slug];
           return <div key={slug}><dt><Link href={projectLink(slug)}>{project.name.split(':')[0]}</Link></dt><dd>{project.bullets[0]}</dd></div>;

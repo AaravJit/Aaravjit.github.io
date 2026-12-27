@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { describeRange } from '../lib/time/dates';
 import { resumeVariants } from './resume';
-import { employment } from './timeline';
+import { education, employment } from './timeline';
 
 const d = (year: number, month: number, day: number) => ({ year, month, day });
 const walmart = employment.find((job) => job.id === 'walmart')!;
@@ -40,5 +40,15 @@ describe('employment in general', () => {
   });
   it('is never called current in a résumé summary', () => {
     for (const v of resumeVariants) expect(v.summary, v.id).not.toMatch(/current(ly)? (work|employ)|at Walmart|working at/i);
+  });
+});
+
+describe('American River College record', () => {
+  const arc = education.find((item) => item.id === 'arc')!;
+  it('lists the four Fall 2026 courses', () => {
+    expect(arc.coursework!.map((c) => c.slice(0, 8))).toEqual(['CISN 340', 'CISN 341', 'CISN 300', 'CISS 310']);
+  });
+  it('does not claim they were completed or passed until grades are confirmed', () => {
+    expect(JSON.stringify([arc.summary, arc.note, arc.program, arc.coursework])).not.toMatch(/completed|passed|earned/i);
   });
 });
