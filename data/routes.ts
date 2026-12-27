@@ -6,10 +6,9 @@ import { projects } from './projects';
 /** Primary navigation. */
 export const nav = [
   { href: '/work/', label: 'Work' },
+  { href: '/skills/', label: 'Skills' },
   { href: '/lab/', label: 'Lab' },
-  { href: '/decisions/', label: 'Decisions' },
   { href: '/notes/', label: 'Notes' },
-  { href: '/timeline/', label: 'Timeline' },
   { href: '/about/', label: 'About' },
 ] as const;
 

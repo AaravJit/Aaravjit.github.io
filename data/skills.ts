@@ -10,8 +10,8 @@
 export type Level = 'built' | 'directed' | 'foundational';
 
 export const levelLabels: Record<Level, { label: string; description: string }> = {
-  built: { label: 'Built', description: 'Used in a project I own; evidence linked.' },
-  directed: { label: 'Directed', description: 'Agent-implemented to my spec and reviewed by me. I can explain the design; not claimed as unaided fluency.' },
+  built: { label: 'In my projects', description: 'Used in a project I own, usually with an AI coding agent writing part of the code. Evidence linked.' },
+  directed: { label: 'Agent-built', description: 'An AI agent wrote it to my spec and I reviewed it. I can explain the design; I don’t claim I could write it unaided.' },
   foundational: { label: 'Foundational', description: 'Coursework, daily use or hands-on troubleshooting, without a public artifact yet.' },
 };
 
@@ -36,7 +36,7 @@ export const skillGroups: readonly SkillGroup[] = [
     skills: [
       { name: 'TypeScript', level: 'built', evidence: { label: 'Pathway, HireStudio, this site', href: '/projects/pathway/' } },
       { name: 'React and Next.js', level: 'built', evidence: { label: 'Pathway and this site', href: '/projects/pathway/' } },
-      { name: 'Bash', level: 'built', evidence: hypr('install.sh with rollback', '/blob/main/install.sh') },
+      { name: 'Bash', level: 'built', evidence: hypr('install.sh', '/blob/main/install.sh') },
       { name: 'Python', level: 'built', evidence: hypr('detect-hardware.py, render-profile.py', '/tree/main/tools') },
       { name: 'SQL and PostgreSQL', level: 'built', evidence: { label: 'RLS policies and functions', href: '/decisions/#location-bands' } },
       { name: 'Unit testing (Vitest)', level: 'built', evidence: { label: 'Date and scheduler tests', href: '/lab/scheduler/#tests' } },
@@ -50,9 +50,11 @@ export const skillGroups: readonly SkillGroup[] = [
     skills: [
       { name: 'Arch Linux', level: 'built', evidence: { label: 'Installed and used on two machines', href: '/projects/aarav-hyprland/' } },
       { name: 'systemd user units and drop-ins', level: 'built', evidence: hypr('Session-scoped ExecCondition drop-ins', '/tree/main/systemd/user') },
-      { name: 'journalctl and service debugging', level: 'built', evidence: { label: 'Hyprland case study', href: '/projects/aarav-hyprland/' } },
+      { name: 'Service health checks', level: 'built', evidence: hypr('hypr-health script', '/blob/main/scripts/hypr-health') },
+      { name: 'Reading logs (journalctl, Event Viewer)', level: 'foundational' },
       { name: 'Package management (pacman)', level: 'built', evidence: hypr('Package manifests', '/tree/main/packages') },
-      { name: 'Windows 10 and 11', level: 'foundational' },
+      { name: 'Windows 10 and 11 setup and troubleshooting', level: 'foundational' },
+      { name: 'User accounts and permissions', level: 'foundational' },
       { name: 'PowerShell', level: 'foundational' },
     ],
   },
