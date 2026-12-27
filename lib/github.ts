@@ -10,11 +10,12 @@ const REPO_NAME = /^[A-Za-z0-9._-]{1,100}$/;
 
 /**
  * Turns an untrusted GitHub API response (or a cached copy of one) into feed entries.
- * Keeps public, non-fork, non-archived repositories with a valid push time, newest first.
+ * Keeps only the repositories named in `allow` that are public, not forks, not archived and have a
+ * valid push time, newest first. Anything not on the list never appears, however recently it changed.
  * Links are rebuilt from the user and repository name instead of trusting `html_url`, so a
  * malformed or hostile response can't inject a javascript: or off-site link.
  */
-export function selectRepos(data: unknown, user: string, exclude: readonly string[], limit: number): FeedRepo[] {
+export function selectRepos(data: unknown, user: string, allow: readonly string[], limit = allow.length): FeedRepo[] {
   if (!Array.isArray(data)) return [];
   const repos: FeedRepo[] = [];
   for (const item of data) {
@@ -22,7 +23,7 @@ export function selectRepos(data: unknown, user: string, exclude: readonly strin
     const r = item as Record<string, unknown>;
     if (typeof r.name !== 'string' || !REPO_NAME.test(r.name)) continue;
     if (typeof r.pushed_at !== 'string' || Number.isNaN(Date.parse(r.pushed_at))) continue;
-    if (r.fork === true || r.private === true || r.archived === true || exclude.includes(r.name)) continue;
+    if (r.fork === true || r.private === true || r.archived === true || !allow.includes(r.name)) continue;
     repos.push({
       name: r.name,
       href: `https://github.com/${encodeURIComponent(user)}/${encodeURIComponent(r.name)}`,
