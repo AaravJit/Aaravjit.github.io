@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:site": "node scripts/check-site.mjs",
+    "og": "node scripts/build-og.mjs",
     "resume:pdf": "node scripts/build-resumes.mjs",
     "resume:check": "node scripts/check-resume.mjs",
     "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run check:site && npm run resume:check"
@@ -33,7 +34,7 @@
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.8"
+      "minimatch": "^11.0.10"
     }
   }
 }
