@@ -150,6 +150,13 @@ describe('describeRange', () => {
     });
   });
 
+  it('can show a day-precision range by month without losing days in the duration', () => {
+    const range = { start: '2024-07-05', end: '2026-12-27' };
+    expect(describeRange(range, today).range).toBe('Jul 5, 2024 – Dec 27, 2026');
+    expect(describeRange({ ...range, display: 'month' }, today)).toMatchObject({ range: 'Jul 2024 – Dec 2026', live: '2 years, 5 months' });
+    expect(describeRange({ start: '2026-07-01', end: '2026-07-20', display: 'month' }, today)).toMatchObject({ range: 'Jul 2026', live: '20 days' });
+  });
+
   it('uses a label instead of a fabricated month', () => {
     const result = describeRange({ start: '2026', startLabel: 'Fall 2026', end: null }, today);
     expect(result.range).toBe('Fall 2026 – Present');
