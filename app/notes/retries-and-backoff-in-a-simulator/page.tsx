@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Article from '../../../components/Article';
 import { Code } from '../../../components/ui';
+import { pageMeta } from '../../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'What a deterministic simulator shows about retries',
   description: 'Design notes on the Engineering Lab’s job-queue simulator: determinism, fair failure injection, jitter, and the latency tail that shortest-job-first creates.',
-  alternates: { canonical: '/notes/retries-and-backoff-in-a-simulator/' },
-  openGraph: { type: 'article', title: 'What a deterministic simulator shows about retries', url: '/notes/retries-and-backoff-in-a-simulator/', images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Aarav Jit' }] },
-};
+  path: '/notes/retries-and-backoff-in-a-simulator/',
+  type: 'article',
+});
 
 const claim = `// A safer claim: only one worker can move a job from queued to running.
 UPDATE generation_job

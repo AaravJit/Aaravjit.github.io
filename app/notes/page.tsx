@@ -1,22 +1,22 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHead } from '../../components/ui';
 import { notes } from '../../data/notes';
 import { formatPartialDate, parsePartialDate } from '../../lib/time/dates';
+import { pageMeta } from '../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Engineering notes',
   description: 'Technical write-ups by Aarav Jit built from his own projects: location privacy, validating model output, parsing tool output, and retry behavior.',
-  alternates: { canonical: '/notes/' },
-};
+  path: '/notes/',
+});
 
 export default function NotesPage() {
   return (
     <>
-      <PageHead eyebrow="Engineering notes" title="Write-ups from real projects.">
-        Each note is built on code or documentation you can check, linked at the bottom. Nothing here describes an incident or experiment that didn’t happen.
+      <PageHead title="Engineering notes">
+        Problems from my own projects, written up with the code and documentation they came from.
       </PageHead>
-      <div className="wrap wrap-narrow" style={{ paddingBottom: 'clamp(3rem, 7vw, 5rem)', marginInline: 'auto' }}>
+      <div className="wrap page-end">
         <ul className="note-list">
           {notes.map((note) => (
             <li key={note.slug}>
@@ -25,7 +25,7 @@ export default function NotesPage() {
                 <div>
                   <h2>{note.title}</h2>
                   <p>{note.summary}</p>
-                  <p className="small muted" style={{ marginTop: '0.5rem' }}>{note.topics.join(' · ')}</p>
+                  <p className="small muted">{note.topics.join(', ')}</p>
                 </div>
               </Link>
             </li>

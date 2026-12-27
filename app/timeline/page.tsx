@@ -1,15 +1,15 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LiveRange } from '../../components/time/Live';
 import { PageHead } from '../../components/ui';
 import { parsePartialDate } from '../../lib/time/dates';
 import { education, employment, milestones, type TimelineRecord } from '../../data/timeline';
+import { pageMeta } from '../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Timeline',
   description: 'A dated chronology of Aarav Jit’s employment, education and verified project milestones. Durations are calculated from canonical dates.',
-  alternates: { canonical: '/timeline/' },
-};
+  path: '/timeline/',
+});
 
 const sortKey = (record: TimelineRecord) => {
   if (!record.start) return -Infinity;
@@ -26,7 +26,7 @@ function Item({ record }: { record: TimelineRecord }) {
       <div className="tl-body">
         <span className="kind">{kindLabel[record.kind]}</span>
         <h3>{record.href ? <Link href={record.href}>{record.title}</Link> : record.title}</h3>
-        <p className="org">{record.organization}{record.location ? ` · ${record.location}` : ''}</p>
+        <p className="org">{record.organization}{record.location ? `, ${record.location}` : ''}</p>
         <p>{record.summary}</p>
         {record.highlights && <ul>{record.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
       </div>
@@ -38,25 +38,19 @@ export default function TimelinePage() {
   const all = [...employment, ...education.filter((e) => e.start), ...milestones].sort((a, b) => sortKey(b) - sortKey(a));
   return (
     <>
-      <PageHead eyebrow="Timeline" title="Work, education and projects, by date.">
-        Every date comes from a recorded source and is shown only to the precision that source supports. Durations are calculated in your browser from those dates, in Pacific time.
+      <PageHead title="Timeline">
+        Work, education and project milestones, newest first. Dates come from recorded sources and are shown only as precisely as those sources allow.
       </PageHead>
-      <div className="wrap" style={{ paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
-        <div className="legend" aria-hidden="true">
-          <span><i style={{ borderColor: 'var(--accent)' }} />Work</span>
-          <span><i style={{ borderColor: 'var(--ok)' }} />Education</span>
-          <span><i />Project</span>
-          <span><i style={{ background: 'var(--warn)', borderColor: 'var(--warn)' }} />Release milestone</span>
-        </div>
+      <div className="wrap page-end">
         <h2 className="sr-only" id="chronology">Chronology, newest first</h2>
         <ol className="timeline" aria-labelledby="chronology">{all.map((record) => <Item key={record.id} record={record} />)}</ol>
 
-        <section className="section-tight" style={{ borderTop: '1px solid var(--line)' }} aria-labelledby="work">
-          <h2 id="work" style={{ fontSize: '1.6rem', marginBottom: '1.5rem' }}>Work experience</h2>
+        <section className="section-tight" aria-labelledby="work">
+          <h2 id="work">Work experience</h2>
           <ol className="timeline">{employment.map((record) => <Item key={record.id} record={record} />)}</ol>
         </section>
-        <section className="section-tight" style={{ borderTop: '1px solid var(--line)' }} aria-labelledby="education">
-          <h2 id="education" style={{ fontSize: '1.6rem', marginBottom: '1.5rem' }}>Education</h2>
+        <section className="section-tight" aria-labelledby="education">
+          <h2 id="education">Education</h2>
           <ol className="timeline">
             {education.map((record) => (
               <li className="tl-item" data-kind="education" key={record.id}>

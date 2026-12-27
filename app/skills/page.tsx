@@ -1,31 +1,71 @@
-import type { Metadata } from 'next';
+import Link from 'next/link';
 import SkillsExplorer from '../../components/SkillsExplorer';
-import { PageHead } from '../../components/ui';
+import { external, PageHead } from '../../components/ui';
+import { basisLabels, cases, practice } from '../../data/practice';
 import { levelLabels, roadmap, type Level } from '../../data/skills';
+import { pageMeta } from '../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Skills',
-  description: 'Aarav Jit’s technical skills, each linked to the project, file or coursework that shows it, with a separate learning roadmap.',
-  alternates: { canonical: '/skills/' },
-};
+  description: 'Aarav Jit’s practical IT experience and technical skills, each linked to the project, file, coursework or job that shows it, with a separate learning roadmap.',
+  path: '/skills/',
+});
 
 export default function SkillsPage() {
   return (
     <>
-      <PageHead eyebrow="Skills" title="Skills, with the evidence attached.">
-        No percentages. Each skill says how it is known and links to where you can check it. Things I haven’t done yet are on the roadmap at the bottom, not in the list.
+      <PageHead title="Skills, with the evidence attached.">
+        Each skill says how I know it and links to where you can check. What I haven’t done yet is on the roadmap at the end.
       </PageHead>
-      <div className="wrap" style={{ paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
-        <dl className="kv" style={{ marginBottom: '2.5rem' }}>
-          {(Object.keys(levelLabels) as Level[]).map((level) => <div key={level}><dt className={`lvl-${level}`}>{levelLabels[level].label}</dt><dd>{levelLabels[level].description}</dd></div>)}
-        </dl>
-        <SkillsExplorer />
-        <section className="section" id="roadmap" aria-labelledby="roadmap-title" style={{ marginTop: '3rem' }}>
-          <h2 id="roadmap-title" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', marginBottom: '0.8rem' }}>Learning roadmap</h2>
-          <p className="lede" style={{ marginBottom: '1.8rem' }}>Skills that roles I want ask for and that nothing on this site demonstrates yet.</p>
-          <div className="grid grid-3">
-            {roadmap.map((item) => <div className="card" key={item.name}><h3>{item.name}</h3><p>{item.why}</p></div>)}
+      <div className="wrap page-end">
+        <section aria-labelledby="practice" className="split skills-section">
+          <div className="section-head">
+            <h2 id="practice">Practical IT experience</h2>
+            <p>From my own machines, projects, coursework and retail work. I haven’t held a professional IT job yet.</p>
           </div>
+          <dl className="rows">
+            {practice.map((item) => (
+              <div key={item.area}>
+                <dt>{item.area}<span>{basisLabels[item.basis]}</span></dt>
+                <dd>{item.detail}{item.link && <> {item.link.href.startsWith('http') ? <a href={item.link.href} {...external}>{item.link.label} ↗</a> : <Link href={item.link.href}>{item.link.label}</Link>}</>}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section aria-labelledby="cases" className="skills-section">
+          <div className="section-head"><h2 id="cases">Problems I traced and fixed</h2></div>
+          <div className="cases">
+            {cases.map((c) => (
+              <article key={c.title}>
+                <h3>{c.title}</h3>
+                <dl>
+                  <div><dt>Symptom</dt><dd>{c.symptom}</dd></div>
+                  <div><dt>Cause</dt><dd>{c.cause}</dd></div>
+                  <div><dt>Fix</dt><dd>{c.fix}</dd></div>
+                </dl>
+                <Link className="text-link" href={c.link.href}>{c.link.label}</Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="all-skills" className="skills-section">
+          <div className="section-head">
+            <h2 id="all-skills">All technical skills</h2>
+          </div>
+          <dl className="rows levels">
+            {(Object.keys(levelLabels) as Level[]).map((level) => <div key={level}><dt>{levelLabels[level].label}</dt><dd>{levelLabels[level].description}</dd></div>)}
+          </dl>
+          <SkillsExplorer />
+        </section>
+
+        <section id="roadmap" aria-labelledby="roadmap-title" className="split skills-section">
+          <div className="section-head">
+            <h2 id="roadmap-title">Learning roadmap</h2>
+            <p>Skills that roles I want ask for and that nothing on this site shows yet.</p>
+          </div>
+          <dl className="rows">{roadmap.map((item) => <div key={item.name}><dt>{item.name}</dt><dd>{item.why}</dd></div>)}</dl>
         </section>
       </div>
     </>

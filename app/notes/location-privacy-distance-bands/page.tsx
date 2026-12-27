@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Article from '../../../components/Article';
 import { Code } from '../../../components/ui';
+import { pageMeta } from '../../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Why RoadPing stopped returning distances',
   description: 'Threat-modeling a proximity feature: how repeated polling, range probing and ordering leak location, and how distance bands, grid snapping and held values close those channels.',
-  alternates: { canonical: '/notes/location-privacy-distance-bands/' },
-  openGraph: { type: 'article', title: 'Why RoadPing stopped returning distances', url: '/notes/location-privacy-distance-bands/', images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Aarav Jit' }] },
-};
+  path: '/notes/location-privacy-distance-bands/',
+  type: 'article',
+});
 
 const contract = `{ "drivers": [ {
   "user_id": "uuid", "handle": "maya", "display_name": "Maya",

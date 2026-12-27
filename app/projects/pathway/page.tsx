@@ -1,19 +1,20 @@
-import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import ArchitectureDiagram from '../../../components/ArchitectureDiagram';
 import CaseStudy from '../../../components/CaseStudy';
+import { ShotImage } from '../../../components/ProjectVisual';
 import { Code, Story } from '../../../components/ui';
 import { projectBySlug } from '../../../data/projects';
+import { pageMeta } from '../../../lib/meta';
 
 const project = projectBySlug('pathway');
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Pathway case study',
-  description: 'How Pathway compares a resume with a job posting, tailors it without inventing anything, and renders a PDF, on Next.js, OpenAI, Supabase and Stripe.',
-  alternates: { canonical: '/projects/pathway/' },
-  openGraph: { type: 'article', title: 'Pathway case study', url: '/projects/pathway/', images: [{ url: '/pathway-landing.jpg', width: 2160, height: 1350, alt: 'Pathway landing page' }] },
-};
+  description: 'How Pathway compares a resume with a job posting, tailors it under a rule against inventing experience, and renders a PDF, on Next.js, OpenAI, Supabase and Stripe.',
+  path: '/projects/pathway/',
+  card: 'pathway',
+  type: 'article',
+});
 
 const sanitize = `function sanitizeResult(value: unknown): JobFitResult {
   const source = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
@@ -52,15 +53,17 @@ export default function PathwayCaseStudy() {
   return (
     <CaseStudy
       project={project}
-      lede="Upload a resume, paste a job posting, and Pathway says whether the role is worth applying to, shows the evidence, tailors the resume for that job without inventing anything, and hands back a PDF."
+      lede="Upload a resume, paste a job posting, and Pathway says whether the role is worth applying to, shows the evidence, tailors the resume for that job under a rule against inventing experience, and hands back a PDF."
       sections={[
         {
           id: 'problem', label: 'Problem', title: 'Too many tabs between a job post and an application',
           body: <>
             <p>Tailoring a resume usually means copying between the posting, the old resume, a chat tool, a document editor and a PDF exporter. Chat tools also happily add skills the candidate doesn’t have, which is the fastest way to fail an interview.</p>
-            <p><strong>Why it matters:</strong> an AI feature is only useful if its output can be trusted. Pathway is built around one rule: every claim in the output has to trace back to the candidate’s own resume.</p>
-            <figure className="shot"><Image src="/pathway-landing.jpg" width={2160} height={1350} sizes="(max-width: 920px) calc(100vw - 32px), 860px" alt="Pathway landing page with the headline 'A better resume without the homework' and a sample job fit card scoring 82" priority /></figure>
-            <figcaption>Landing page. The job card on the right is the page’s built-in example.</figcaption>
+            <p><strong>Why it matters:</strong> an AI feature is only useful if its output can be trusted. Pathway is built around one rule: every claim in the output should trace back to the candidate’s own resume. The prompt states that rule and the server checks the shape of each answer, but a person still has to read the result; no automatic check can prove a sentence is true.</p>
+            <figure className="visual">
+              <div className="screen"><ShotImage shot={project.shots![0]} sizes="(max-width: 960px) calc(100vw - 32px), 860px" /></div>
+              <figcaption>{project.shots![0].caption}</figcaption>
+            </figure>
           </>,
         },
         {
@@ -68,7 +71,7 @@ export default function PathwayCaseStudy() {
           body: <>
             <ul>
               <li>Planned the product and split it into 18 pull requests, from the first mock-backend MVP to the job-fit flow (57 commits since January 2026).</li>
-              <li>Wrote the job-fit prompt and the server-side validation every model response passes through.</li>
+              <li>Wrote the job-fit prompt and the rules for the server-side validation every job-fit response passes through.</li>
               <li>Designed the Supabase schema and its row-level security policies.</li>
               <li>Deployed to Vercel and fixed the build failures that came up there, such as moving pdf-parse to a dynamic import on the Node runtime.</li>
             </ul>
@@ -85,7 +88,7 @@ export default function PathwayCaseStudy() {
               zones={[{ label: 'Vercel (server)', x: 230, y: 10, w: 430, h: 310 }]}
               nodes={[
                 { id: 'client', label: 'Browser', sub: 'Next.js App Router', x: 20, y: 130, w: 180, detail: 'React UI for upload, job-fit results, tailoring, preview and download. Holds only the user’s Supabase session.' },
-                { id: 'api', label: 'Route handlers', sub: '19 API routes', x: 250, y: 50, w: 190, detail: 'Parsing, job fit, generation, rendering, history, usage and billing. Every model response is validated here before it reaches the client.' },
+                { id: 'api', label: 'Route handlers', sub: '19 API routes', x: 250, y: 50, w: 190, detail: 'Parsing, job fit, generation, rendering, history, usage and billing. Job-fit responses are validated here before they reach the client.' },
                 { id: 'parse', label: 'Document intake', sub: 'pdf-parse · mammoth', x: 250, y: 150, w: 190, detail: 'Accepts PDF, DOCX and TXT resumes and extracts text on the server.' },
                 { id: 'render', label: 'PDF renderer', sub: 'pdf-lib', x: 250, y: 250, w: 190, detail: 'Lays out the tailored resume directly with pdf-lib: measured word wrap, page breaks at the margin, no browser.' },
                 { id: 'validate', label: 'Sanitizer', sub: 'type checks · clamps', x: 460, y: 50, w: 180, detail: 'Type-checks every field of the model’s JSON, clamps the score to 0–100, restricts the verdict to four values and caps lists at six items.' },
@@ -103,8 +106,10 @@ export default function PathwayCaseStudy() {
                 { from: 'stripe', to: 'api', label: 'signed' },
               ]}
             />
-            <figure className="shot"><Image src="/pathway-job-fit.jpg" width={2160} height={1350} sizes="(max-width: 920px) calc(100vw - 32px), 860px" alt="Pathway job fit page with a resume upload area and a job posting text box" /></figure>
-            <figcaption>The job-fit flow: add a PDF, DOCX or TXT resume once, then paste any job post.</figcaption>
+            <figure className="visual">
+              <div className="screen"><ShotImage shot={{ src: 'pathway-job-fit', alt: 'Pathway job-fit page with a resume upload area and a job posting text box' }} sizes="(max-width: 960px) calc(100vw - 32px), 860px" /></div>
+              <figcaption>The job-fit flow: add a PDF, DOCX or TXT resume once, then paste any job post.</figcaption>
+            </figure>
           </>,
         },
         {
@@ -127,9 +132,9 @@ export default function PathwayCaseStudy() {
           ]} />,
         },
         {
-          id: 'security', label: 'Security', title: 'Users only ever see their own data',
+          id: 'security', label: 'Security', title: 'Each user’s rows stay private in the database',
           body: <>
-            <p>Resumes are personal data, so access control lives in the database rather than only in the API. Row-level security is enabled on all four tables, and each policy checks <code>auth.uid()</code> against the row’s owner. The Stripe webhook rejects any event whose signature doesn’t verify.</p>
+            <p>Resumes are personal data, so access control lives in the database rather than only in the API. Row-level security is enabled on all four tables, and every policy checks <code>auth.uid()</code> against the row’s owner. One table, <code>stripe_customers</code>, has no policy at all, so signed-in users can’t read it. Server code that uses the service-role key bypasses these rules and has to check ownership itself. The Stripe webhook rejects any event whose signature doesn’t verify.</p>
             <Code file="supabase/migrations/…_pathway_schema.sql (private repository)" code={rls} />
           </>,
         },

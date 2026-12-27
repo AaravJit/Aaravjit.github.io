@@ -1,47 +1,48 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LiveRange } from '../../components/time/Live';
 import { external, PageHead } from '../../components/ui';
 import { buildDisclosure, profile } from '../../data/profile';
+import { employment } from '../../data/timeline';
+import { pageMeta } from '../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'About',
-  description: 'Who Aarav Jit is, what he is looking for, and exactly how his projects are built, including where AI coding agents are involved.',
-  alternates: { canonical: '/about/' },
-};
+  description: 'Aarav Jit is a cybersecurity student in Sacramento looking for a first technology role. Background, how the projects are built with AI coding agents, and what comes next.',
+  path: '/about/',
+});
 
 export default function AboutPage() {
   return (
     <>
-      <PageHead eyebrow="About" title="I want to know how it works underneath.">
-        {profile.why}
-      </PageHead>
-      <div className="wrap" style={{ paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
-        <div className="case-layout">
-          <aside className="case-aside" aria-label="Quick facts">
-            <dl style={{ display: 'grid', gap: '1.1rem' }}>
-              <div><dt>Based in</dt><dd>{profile.location}</dd></div>
-              <div><dt>Studying</dt><dd>Cybersecurity and Information Assurance, American River College</dd></div>
-              <div><dt>Working</dt><dd>Walmart, Digital Personal Shopper (Online Grocery Pickup)</dd></div>
-              <div><dt>Contact</dt><dd><a href={profile.linkedin} {...external}>LinkedIn ↗</a></dd></div>
-            </dl>
-          </aside>
-          <div className="prose">
-            <h2 style={{ marginTop: 0 }}>Where I am now</h2>
-            <p>I’m studying Cybersecurity and Information Assurance at American River College after earlier computer science coursework at Sacramento State, and I work in Walmart’s online grocery pickup operation. Outside of both, I build: a Linux desktop installer that runs on two of my machines, a resume-tailoring app, and two location-aware mobile apps with their privacy rules enforced in Postgres.</p>
-            <p>I’m early in my career and I don’t pretend otherwise. What I can show is that I pick hard problems, ship working versions, write down what I decided and why, and say plainly where each project falls short.</p>
+      <PageHead title="I want to know how it works underneath.">{profile.why}</PageHead>
+      <div className="wrap case-layout page-end">
+        <aside className="case-aside">
+          <dl className="case-facts" aria-label="Quick facts">
+            <div><dt>Based in</dt><dd>{profile.location}</dd></div>
+            <div><dt>Studying</dt><dd>Cybersecurity and Information Assurance, American River College</dd></div>
+            <div><dt>Looking for</dt><dd>A first role in IT support, systems, security or software</dd></div>
+            {employment.map((job) => <div key={job.id}><dt>{job.end ? 'Previously' : 'Working'}</dt><dd>{job.organization}, {job.title}<br /><LiveRange record={job} /></dd></div>)}
+            <div><dt>Contact</dt><dd><a href={profile.linkedin} {...external}>LinkedIn ↗</a></dd></div>
+          </dl>
+        </aside>
+        <div className="prose">
+          <h2>Where I am now</h2>
+          <p>I’m studying Cybersecurity and Information Assurance at American River College, after earlier computer science coursework at Sacramento State, and I’m actively looking for my first professional technology role in the Sacramento area, hybrid or remote.</p>
+          <p>Outside class I build things: a Linux desktop installer that I’ve run on two of my own machines, a resume-tailoring app, and two location-aware mobile apps with their privacy rules enforced in Postgres.</p>
+          <p>I’m early in my career. What I can show is that I pick real problems, get working versions running, write down what I decided and why, and know where each project still falls short.</p>
 
-            <h2 id="how-i-build">How I build</h2>
-            {buildDisclosure.long.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <p>That workflow is a skill in itself, and it has real limits. Agents are fast at producing plausible code and bad at noticing when a requirement is wrong, so most of my time goes into the parts they can’t do: deciding the boundaries, reading what changed, testing it against real hardware and services, and rejecting work that doesn’t hold up. Commit history in each public repository shows who wrote what.</p>
+          <h2>What retail operations taught me</h2>
+          <p>I worked in online grocery pickup at Walmart and seasonal fulfillment at Target. Orders had deadlines, substitutions needed a clear explanation, inventory systems disagreed with the shelf, and some problems had to reach a manager early.</p>
+          <p>A help desk asks for the same habits: listen first, explain without jargon, follow the procedure, write it down, and escalate instead of guessing.</p>
 
-            <h2>What I’m looking for</h2>
-            <p>{profile.availability}</p>
-            <ul>{profile.seeking.map((item) => <li key={item}>{item}</li>)}</ul>
-            <p>I’m strongest where software meets the system under it: Linux configuration and troubleshooting, database-level security, and the reliability work around an application. I’m actively building depth in networking and security through coursework, and the <Link href="/skills/#roadmap">learning roadmap</Link> lists what I haven’t done yet.</p>
+          <h2 id="how-i-build">How I build</h2>
+          <p>{buildDisclosure.short}</p>
+          <dl className="rows">{buildDisclosure.responsibilities.map(([area, detail]) => <div key={area}><dt>{area}</dt><dd>{detail}</dd></div>)}</dl>
+          {buildDisclosure.limits.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <p>Agents are fast at producing plausible code and poor at noticing when a requirement is wrong. Most of my time goes into deciding boundaries, reading what changed and testing it for real.</p>
 
-            <h2>What retail operations taught me</h2>
-            <p>Fulfillment work is a reliability job with real customers waiting. Orders have deadlines, substitutions need a clear explanation, inventory systems disagree with the shelf, and problems that need a manager should reach one early. Accuracy under time pressure, clear handoffs and escalating instead of guessing are the same habits that make debugging and on-call work go well.</p>
-          </div>
+          <h2>What I’m working on next</h2>
+          <p>Networking and security depth through coursework, and the gaps on my <Link href="/skills/#roadmap">learning roadmap</Link>: Windows hardening with PowerShell, containers, and a first certification.</p>
         </div>
       </div>
     </>

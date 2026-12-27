@@ -1,20 +1,21 @@
-import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import ArchitectureDiagram from '../../../components/ArchitectureDiagram';
 import CaseStudy from '../../../components/CaseStudy';
+import { ShotImage } from '../../../components/ProjectVisual';
 import { Code, external, Story } from '../../../components/ui';
 import { projectBySlug } from '../../../data/projects';
+import { pageMeta } from '../../../lib/meta';
 
 const project = projectBySlug('aarav-hyprland');
 const file = (path: string) => `${project.repository}/blob/main/${path}`;
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Aarav Hyprland case study',
-  description: 'A portable Arch Linux and Hyprland installer with hardware detection, validated dry runs, checksummed backups and automatic rollback.',
-  alternates: { canonical: '/projects/aarav-hyprland/' },
-  openGraph: { type: 'article', title: 'Aarav Hyprland case study', url: '/projects/aarav-hyprland/', images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Aarav Jit' }] },
-};
+  description: 'A portable Arch Linux and Hyprland installer with hardware detection, a validated dry run, checksummed backups and a restore step that runs when an install fails.',
+  path: '/projects/aarav-hyprland/',
+  card: 'aarav-hyprland',
+  type: 'article',
+});
 
 const oldDetector = `# Before: substring matching
 if (
@@ -78,7 +79,7 @@ export default function HyprlandCaseStudy() {
   return (
     <CaseStudy
       project={project}
-      lede="My Arch Linux and Hyprland desktop, rebuilt as an installer that detects the hardware, renders the right configuration, validates it before touching anything, and rolls itself back if something fails."
+      lede="My Arch Linux and Hyprland desktop, rebuilt as an installer that detects the hardware, renders the right configuration, validates it before touching anything, and restores the old configuration if a later step fails."
       sections={[
         {
           id: 'problem', label: 'Problem', title: 'One desktop, two very different machines',
@@ -92,7 +93,7 @@ export default function HyprlandCaseStudy() {
           body: <ul>
             <li>One command, no hand-editing per machine. Machine-specific values (<code>__HOME__</code>, <code>__MONITOR__</code>) are tokens rendered at install time.</li>
             <li>A dry run that changes nothing and shows the plan.</li>
-            <li>Never leave the machine worse than it started: back up first and restore automatically on any failure.</li>
+            <li>Make failures recoverable: back up before changing configuration, and restore automatically when a later step fails.</li>
             <li>Don’t touch KDE Plasma or SDDM, which are installed on the same machines.</li>
           </ul>,
         },
@@ -108,7 +109,7 @@ export default function HyprlandCaseStudy() {
                 { id: 'render', label: 'render-profile.py', sub: 'tokens → staging dir', x: 240, y: 30, w: 190, detail: 'Fills machine-specific tokens and writes a complete configuration into a staging directory, never directly into $HOME.' },
                 { id: 'validate', label: 'validate-render.py', sub: 'Lua · JSON · TOML', x: 470, y: 30, w: 190, detail: 'Parses every rendered Lua, JSON and TOML file. A dry run stops here and prints the installation plan.' },
                 { id: 'install', label: 'install.sh', sub: 'set -Eeuo pipefail', x: 700, y: 30, w: 190, detail: 'Takes a SHA-256 checksummed backup and the state of each systemd unit, installs, reloads, and checks hyprctl configerrors and doctor.sh.' },
-                { id: 'backup', label: 'state-manager.py', sub: 'backup · restore', x: 470, y: 160, w: 190, detail: 'Captures and restores backups. Called by install.sh’s EXIT trap on any failure, and by restore.sh by hand.' },
+                { id: 'backup', label: 'state-manager.py', sub: 'backup · restore', x: 470, y: 160, w: 190, detail: 'Captures and restores backups. Called by install.sh’s EXIT trap when a step fails after the backup, and by restore.sh by hand. It refuses to restore a backup whose checksums don’t match.' },
                 { id: 'doctor', label: 'doctor.sh', sub: 'post-install checks', x: 700, y: 160, w: 190, detail: 'Re-checks the installed environment at any time; a failing check during install triggers rollback.' },
               ]}
               edges={[
@@ -130,23 +131,30 @@ export default function HyprlandCaseStudy() {
               ['Symptom', 'On a machine with no AMD hardware, the detector reported two GPU vendors. That sends the installer into its “Multiple GPU vendors detected” prompt, and unattended --yes runs exit instead of installing.'],
               ['Cause', 'The AMD check included the substring “ati”. lspci names vendors as “NVIDIA Corporation” and “Intel Corporation”, and “Corporation” contains “ati”, so every NVIDIA or Intel line also matched AMD.'],
               ['Fix', 'Identify the vendor from the PCI vendor ID that lspci -nn prints ([10de:…] NVIDIA, [1002:…] AMD, [8086:…] Intel), and fall back to word-boundary regexes only when no ID is present.'],
-              ['Result', 'Each controller line maps to exactly one vendor, and the multi-GPU prompt only appears on machines that really have two.'],
+              ['Result', 'Each controller line maps to exactly one vendor, and single-vendor machines no longer get the multi-GPU prompt.'],
             ]} />
-            <Code file="tools/detect-hardware.py (before)" code={oldDetector} />
-            <Code file="tools/detect-hardware.py (after)" href={file('tools/detect-hardware.py')} code={newDetector} />
+            <Code file="tools/detect-hardware.py" tone="before" code={oldDetector} />
+            <Code file="tools/detect-hardware.py" href={file('tools/detect-hardware.py')} tone="after" code={newDetector} />
             <p>I wrote this up as a note: <Link href="/notes/match-the-identifier/">Match the identifier, not the name</Link>.</p>
           </>,
         },
         {
-          id: 'reliability', label: 'Reliability', title: 'Safe to run on a machine I care about',
+          id: 'reliability', label: 'Reliability', title: 'What happens when an install fails',
           body: <>
-            <h3>Fail closed, then roll back</h3>
-            <p>The installer runs with <code>set -Eeuo pipefail</code>. Before writing anything it captures a backup with SHA-256 checksums and the previous state of each systemd unit. An <code>EXIT</code> trap restores that backup on any non-zero exit, including a failed <code>hyprctl configerrors</code> check or a failing <code>doctor.sh</code> at the end.</p>
+            <h3>Back up, then restore if a step fails</h3>
+            <p>The installer runs with <code>set -Eeuo pipefail</code>. Before it changes any configuration it captures a backup with SHA-256 checksums and the previous state of each systemd unit. If the script exits with an error after that, including a failed <code>hyprctl configerrors</code> check or a failing <code>doctor.sh</code>, an <code>EXIT</code> trap restores that backup.</p>
             <Code file="install.sh" href={file('install.sh')} code={rollback} />
-            <h3>Never touch the other desktop</h3>
+            <h3>What the restore step can’t undo</h3>
+            <ul>
+              <li>Packages: pacman installs missing packages before the backup, and they stay installed.</li>
+              <li>A power loss or <code>SIGKILL</code>: the trap never runs. The backup is still on disk, so <code>restore.sh</code> with that backup’s path is the manual way back.</li>
+              <li>A damaged backup: if the checksums don’t match, the restore stops and changes nothing.</li>
+              <li>Its own errors: the trap currently hides them. It should report them and point to <code>restore.sh</code>.</li>
+            </ul>
+            <h3>Keep the other desktop out of it</h3>
             <p>Enabling Waybar or SwayNC as normal user services would start them inside Plasma too. Each service gets a drop-in with an <code>ExecCondition</code>, so systemd skips it unless the session is Hyprland.</p>
             <Code file="systemd drop-in" href={file('systemd/user/waybar.service.d/10-aarav-hyprland-session.conf')} code={dropIn} />
-            <h3>Reloads that can’t lock me out</h3>
+            <h3>Safer reloads</h3>
             <p><a href={file('scripts/hypr-safe-reload')} {...external}><code>hypr-safe-reload</code></a> copies the current config, checks every Lua file with <code>luac -p</code>, reloads, and reads <code>hyprctl configerrors</code>. If Hyprland rejects the config it restores the copy, keeps the broken files for inspection, and shows a notification. A systemd timer also snapshots the config daily.</p>
           </>,
         },
@@ -156,6 +164,7 @@ export default function HyprlandCaseStudy() {
             <ul className="checklist">
               <li>Installed and used on my NVIDIA desktop and HP OmniBook.</li>
               <li>Every install renders and validates in a dry run before anything is written.</li>
+              <li>Backup and restore re-run for this page in a throwaway home directory (December 2026): after installing the Intel laptop profile and restoring, the original files were byte-identical, and a deliberately altered backup was refused.</li>
               <li>Two JSON hardware fixtures (<a href={file('tests/fixtures/intel-laptop.json')} {...external}>Intel laptop</a>, <a href={file('tests/fixtures/amd-laptop.json')} {...external}>AMD laptop</a>) render and validate profiles for hardware I don’t own.</li>
             </ul>
             <ul className="checklist todo">
@@ -167,10 +176,14 @@ export default function HyprlandCaseStudy() {
         {
           id: 'outcome', label: 'Outcome', title: 'Screenshots and status',
           body: <>
-            <figure className="shot"><Image src="/hyprlandproof.webp" width={1920} height={804} sizes="(max-width: 920px) calc(100vw - 32px), 860px" alt="Configured Hyprland desktop with application launcher and system panels on Arch Linux" /></figure>
-            <figcaption>The installed environment on my ultrawide desktop.</figcaption>
-            <figure className="shot" style={{ marginTop: '1.4rem' }}><Image src="/hyprlandproofterminal.webp" width={1920} height={804} sizes="(max-width: 920px) calc(100vw - 32px), 860px" alt="Terminal windows open in the Aarav Hyprland Arch Linux environment" /></figure>
-            <figcaption>Kitty terminals themed from the wallpaper by Matugen.</figcaption>
+            <figure className="visual">
+              <div className="screen"><ShotImage shot={project.shots![0]} sizes="(max-width: 960px) calc(100vw - 32px), 860px" /></div>
+              <figcaption>{project.shots![0].caption}</figcaption>
+            </figure>
+            <figure className="visual">
+              <div className="screen terminal"><ShotImage shot={{ src: 'hyprland-terminal', alt: 'Terminal running fastfetch: Arch Linux, Hyprland 0.56.1, a 3440 by 1440 display, AMD Ryzen 5 5600X and NVIDIA GeForce RTX 4060' }} sizes="(max-width: 960px) calc(100vw - 32px), 860px" /></div>
+              <figcaption>The same machine in fastfetch. Kitty takes its colors from the wallpaper through Matugen, and this site’s green comes from the same palette.</figcaption>
+            </figure>
             <p>The repository is the reference for how I structure safe, repeatable system changes.</p>
           </>,
         },

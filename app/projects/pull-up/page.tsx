@@ -1,19 +1,21 @@
-import type { Metadata } from 'next';
 import ArchitectureDiagram from '../../../components/ArchitectureDiagram';
 import CaseStudy from '../../../components/CaseStudy';
+import ProjectVisual from '../../../components/ProjectVisual';
 import { Code, external } from '../../../components/ui';
 import { projectBySlug } from '../../../data/projects';
+import { pageMeta } from '../../../lib/meta';
 
 const project = projectBySlug('pull-up');
 const repo = project.repository!;
 const file = (path: string) => `${repo}/blob/main/${path}`;
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Pull Up case study',
   description: 'A native Swift iOS app on Supabase whose privacy rules are enforced in Postgres and covered by pgTAP tests, with a written security assessment and a CI-signed build uploaded to App Store Connect.',
-  alternates: { canonical: '/projects/pull-up/' },
-  openGraph: { type: 'article', title: 'Pull Up case study', url: '/projects/pull-up/', images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Aarav Jit' }] },
-};
+  path: '/projects/pull-up/',
+  card: 'pull-up',
+  type: 'article',
+});
 
 const filter = `/// Stateless gatekeeper for raw fixes. Thresholds are deliberately
 /// conservative: a dropped good fix costs a second of resolution, an accepted
@@ -48,12 +50,13 @@ export default function PullUpCaseStudy() {
           body: <>
             <p>Car and motorcycle meets are organized across scattered group chats. Pull Up lets people record drives, share builds in a garage, message each other and find meets. Almost every feature touches location: where a drive started, which roads it took, who was nearby.</p>
             <p><strong>Why it matters:</strong> a route that starts and ends at the same place every night reveals where someone lives. The engineering problem is to make sharing useful while making sure the server, not the app, decides what anyone else can see.</p>
+            <ProjectVisual project={project} />
           </>,
         },
         {
-          id: 'role', label: 'My role', title: 'Product owner and engineering lead, with an agent writing the code',
+          id: 'role', label: 'My role', title: 'Product, security requirements and review',
           body: <>
-            <p>About 300 of the repository’s 341 commits (as of 2026-10-28) are by AI coding agents working on branches I reviewed; my 41 commits are the merges. The commit history shows this. The repository root and its README are still the original Expo prototype; the native Swift app lives in <a href={`${repo}/tree/main/native/ios`} {...external}><code>native/ios</code></a>, and its status is tracked in <a href={file('docs/PROGRESS.md')} {...external}>docs/PROGRESS.md</a>. My part:</p>
+            <p>AI coding agents wrote most of this code: 300 of the repository’s 341 commits (as of 2026-10-28), on branches I reviewed. Most of my 41 commits are the merges. The repository root and its README are still the original Expo prototype; the native Swift app lives in <a href={`${repo}/tree/main/native/ios`} {...external}><code>native/ios</code></a>, and its status is tracked in <a href={file('docs/PROGRESS.md')} {...external}>docs/PROGRESS.md</a>. My part:</p>
             <ul>
               <li>Defined the product and its phases, and the privacy and security requirements each phase had to meet.</li>
               <li>Reviewed and merged every pull request.</li>
@@ -106,10 +109,10 @@ export default function PullUpCaseStudy() {
           body: <>
             <p>The repository’s <a href={file('docs/SECURITY_REPORT.md')} {...external}>security report</a> records two passes: an assessment on 2026-10-17 (SEC-01 to SEC-07, including a high-severity issue where internal helper functions were callable by any signed-in user) and a Phase 3 re-check on 2026-10-18 (G1 to G13, with G12 withdrawn). The report opens with the right caveat: passing tests don’t make the app secure; they show that these specific weaknesses are closed. A sample of the Phase 3 findings:</p>
             <div className="table-scroll">
-              <table className="compare" style={{ whiteSpace: 'normal' }}>
+              <table className="compare">
                 <caption className="sr-only">Selected security findings and fixes</caption>
-                <thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col" style={{ textAlign: 'left' }}>Finding</th><th scope="col" style={{ textAlign: 'left' }}>Fix</th></tr></thead>
-                <tbody>{findings.map(([id, sev, finding, fix]) => <tr key={id}><td>{id}</td><td>{sev}</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>{finding}</td><td style={{ textAlign: 'left', whiteSpace: 'normal' }}>{fix}</td></tr>)}</tbody>
+                <thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col" className="wrap-cell">Finding</th><th scope="col" className="wrap-cell">Fix</th></tr></thead>
+                <tbody>{findings.map(([id, sev, finding, fix]) => <tr key={id}><td>{id}</td><td>{sev}</td><td className="wrap-cell">{finding}</td><td className="wrap-cell">{fix}</td></tr>)}</tbody>
               </table>
             </div>
           </>,

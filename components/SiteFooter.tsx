@@ -11,8 +11,9 @@ export default function SiteFooter() {
       <div className="wrap footer-grid">
         <p>© <LiveYear buildYear={buildYear} /> Aarav Jit. Static site built with Next.js, deployed to GitHub Pages. <a href={profile.portfolioRepo} {...external}>Source</a>.</p>
         <nav className="footer-links" aria-label="Footer">
-          <Link href="/skills/">Skills</Link>
-          <Link href="/recruiters/">Recruiters</Link>
+          <Link href="/timeline/">Timeline</Link>
+          <Link href="/decisions/">Decisions</Link>
+          <Link href="/recruiters/">For recruiters</Link>
           <a href={profile.github} {...external}>GitHub</a>
           <a href={profile.linkedin} {...external}>LinkedIn</a>
         </nav>
