@@ -181,10 +181,10 @@ export const resumeVariants: readonly ResumeVariant[] = [
       { label: 'Tools', items: 'Bash, Python, Git, GitHub' },
     ],
     handsOn: [
-      'Assembled and upgraded a desktop PC (Ryzen 5 5600X, Radeon RX 9070 XT, NVMe and SATA SSDs) and configured its cooling.',
+      'Assembled, upgraded and set up cooling for a PC (Ryzen 5 5600X, Radeon RX 9070 XT, NVMe and SATA SSDs).',
       'Installed Windows 11, then migrated to Fedora Linux; configured UEFI and Secure Boot.',
       'Validated AMD graphics drivers (Mesa, RADV, Vulkan); set up persistent fstab mounts and NTFS access under Linux.',
-      'Managed system services, configured monitoring and fans in CoolerControl, and troubleshot USB power and wakeup through sysfs.',
+      'Managed system services, set up CoolerControl monitoring and fans, and troubleshot USB power and wakeup in sysfs.',
     ],
     projects: ['aarav-hyprland', 'wrenchai'],
     file: 'aarav-jit-resume-it-support.pdf',

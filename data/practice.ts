@@ -30,7 +30,7 @@ export const desktop: readonly string[] = [
   'MSI X370 Gaming Pro Carbon',
   'AMD Radeon RX 9070 XT',
   '32 GB DDR4',
-  'Multiple NVMe and SATA SSDs',
+  'multiple NVMe and SATA SSDs',
   '850 W power supply',
   '360 mm AIO liquid cooler',
 ];
