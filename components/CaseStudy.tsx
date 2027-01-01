@@ -21,7 +21,7 @@ export default function CaseStudy({ project, lede, sections }: { project: Projec
         <h1>{project.name}</h1>
         <p className="lede">{lede}</p>
         <div className="actions">
-          {project.repository && <a className="btn btn-primary" href={project.repository} {...external}>View source ↗</a>}
+          {project.repository && <a className="btn btn-primary" href={project.repository} {...external}>GitHub repository ↗</a>}
           {project.live && <a className="btn btn-primary" href={project.live} {...external}>Open live app ↗</a>}
           <Status stage={project.stage} text={project.statusLine} />
         </div>

@@ -20,9 +20,9 @@ const roles = recruiterRoleOrder.map((id) => resumeVariants.find((v) => v.id ===
 
 const skills: readonly [string, string][] = [
   ['Support', 'Personal hands-on work: Fedora and Arch Linux, Windows 10/11, PC assembly and upgrades, UEFI and Secure Boot, AMD graphics drivers, fstab and NTFS storage'],
-  ['Systems', 'Bash, Python, systemd services, logs, backup and restore, GitHub Actions'],
+  ['Systems', 'Bash, Python, systemd services, udev, USB device support, logs, backup and restore, GitHub Actions'],
   ['Networking', 'TCP/IP, IPv4 addressing, DNS, DHCP and ICMP fundamentals'],
-  ['Security', 'Postgres row-level security, access-control testing, location-privacy threat modeling'],
+  ['Security', 'Postgres row-level security, access-control testing, location-privacy threat modeling, USB protocol reverse engineering'],
   ['Software', 'TypeScript, React, Next.js, SQL, Supabase; built with AI coding agents'],
   ['Working with people', 'Two-plus years of customer-facing retail: clear explanations, accuracy under time pressure, early escalation'],
 ];

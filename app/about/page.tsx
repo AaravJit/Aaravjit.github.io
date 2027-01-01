@@ -28,7 +28,7 @@ export default function AboutPage() {
         <div className="prose">
           <h2>Where I am now</h2>
           <p>I’m studying Cybersecurity and Information Assurance at American River College, after earlier computer science coursework at Sacramento State, and I’m actively looking for my first professional technology role in the Sacramento area, hybrid or remote.</p>
-          <p>Outside class I build things: a Linux desktop installer that I’ve run on two of my own machines, a resume-tailoring app, and two location-aware mobile apps with their privacy rules enforced in Postgres.</p>
+          <p>Outside class I build things: a Linux driver for the display on my CPU cooler, a desktop installer that I’ve run on two of my own machines, a resume-tailoring app, and two location-aware mobile apps with their privacy rules enforced in Postgres.</p>
           <p>I’m early in my career. What I can show is that I pick real problems, get working versions running, write down what I decided and why, and know where each project still falls short.</p>
 
           <h2>What retail operations taught me</h2>

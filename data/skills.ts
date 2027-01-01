@@ -29,6 +29,8 @@ export interface SkillGroup {
 
 const hypr = (label: string, path = '') => ({ label, href: `https://github.com/AaravJit/aarav-hyprland${path}` });
 
+const rock = (label: string, path = '') => ({ label, href: `https://github.com/AaravJit/asrock-rock-digital-linux${path}` });
+
 export const skillGroups: readonly SkillGroup[] = [
   {
     id: 'software',
@@ -38,6 +40,7 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: 'React and Next.js', level: 'built', evidence: { label: 'Pathway and this site', href: '/projects/pathway/' } },
       { name: 'Bash', level: 'built', evidence: hypr('install.sh', '/blob/main/install.sh') },
       { name: 'Python', level: 'built', evidence: hypr('detect-hardware.py, render-profile.py', '/tree/main/tools') },
+      { name: 'Python device I/O (standard library)', level: 'built', evidence: rock('rock-display.py', '/blob/main/rock-display.py') },
       { name: 'SQL and PostgreSQL', level: 'built', evidence: { label: 'RLS policies and functions', href: '/decisions/#location-bands' } },
       { name: 'Unit testing (Vitest)', level: 'built', evidence: { label: 'Date and scheduler tests', href: '/lab/scheduler/#tests' } },
       { name: 'Swift and SwiftUI', level: 'directed', evidence: { label: 'Pull Up native app', href: '/projects/pull-up/' } },
@@ -51,6 +54,9 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: 'Fedora Linux (primary system since December 2026)', level: 'foundational' },
       { name: 'Arch Linux', level: 'built', evidence: { label: 'Installed on two machines', href: '/projects/aarav-hyprland/' } },
       { name: 'systemd user units and drop-ins', level: 'built', evidence: hypr('Session-scoped ExecCondition drop-ins', '/tree/main/systemd/user') },
+      { name: 'systemd services with sandboxing', level: 'built', evidence: rock('Unprivileged cooler service', '/blob/main/asrock-rock-display.service') },
+      { name: 'udev rules and device permissions', level: 'built', evidence: rock('Single-device udev rule', '/blob/main/70-asrock-rock-display.rules') },
+      { name: 'Kernel interfaces from user space (hwmon, hidraw, sysfs)', level: 'built', evidence: { label: 'Cooler display driver', href: '/projects/asrock-rock-digital-linux/#architecture' } },
       { name: 'Service health checks', level: 'built', evidence: hypr('hypr-health script', '/blob/main/scripts/hypr-health') },
       { name: 'Reading logs (journalctl, Event Viewer)', level: 'foundational' },
       { name: 'Package management (pacman)', level: 'built', evidence: hypr('Package manifests', '/tree/main/packages') },
@@ -91,6 +97,8 @@ export const skillGroups: readonly SkillGroup[] = [
     skills: [
       { name: 'Row-level security design', level: 'built', evidence: { label: 'Pathway, RoadPing', href: '/decisions/#rls-in-database' } },
       { name: 'Location-privacy threat modeling', level: 'built', evidence: { label: 'RoadPing distance bands', href: '/notes/location-privacy-distance-bands/' } },
+      { name: 'Static analysis and protocol reverse engineering', level: 'built', evidence: { label: 'Cooler USB protocol', href: '/projects/asrock-rock-digital-linux/#investigation' } },
+      { name: 'Least-privilege service design', level: 'built', evidence: { label: 'Cooler driver security', href: '/projects/asrock-rock-digital-linux/#security' } },
       { name: 'Webhook signature verification', level: 'built', evidence: { label: 'Pathway Stripe webhook', href: '/projects/pathway/' } },
       { name: 'Security review with regression tests (pgTAP)', level: 'directed', evidence: { label: 'Pull Up security report', href: '/projects/pull-up/' } },
       { name: 'Network security fundamentals', level: 'foundational' },
@@ -114,6 +122,7 @@ export const skillGroups: readonly SkillGroup[] = [
       { name: 'AMD driver validation (Mesa, RADV, Vulkan)', level: 'foundational' },
       { name: 'Hardware monitoring and fan control (CoolerControl)', level: 'foundational' },
       { name: 'USB power and wakeup troubleshooting (sysfs)', level: 'foundational' },
+      { name: 'USB HID descriptors and device testing', level: 'built', evidence: rock('PROTOCOL.md', '/blob/main/PROTOCOL.md') },
       { name: 'GPU driver configuration (NVIDIA, AMD, Intel)', level: 'built', evidence: { label: 'Hyprland GPU paths', href: '/projects/aarav-hyprland/' } },
       { name: 'Laptop power and display configuration', level: 'built', evidence: { label: 'HP OmniBook profile', href: '/projects/aarav-hyprland/' } },
       { name: 'Storage and memory diagnostics', level: 'foundational' },
@@ -134,7 +143,7 @@ export const skillGroups: readonly SkillGroup[] = [
 /** Things worth learning next. Deliberately kept out of the skills above. */
 export const roadmap: readonly { name: string; why: string }[] = [
   { name: 'C and systems programming', why: 'Most systems and infrastructure roles expect C or C++ fundamentals; no project here shows them yet.' },
-  { name: 'Linux internals and kernel interfaces', why: 'Processes, memory, file systems and networking from the kernel side, beyond configuration.' },
+  { name: 'Linux kernel internals', why: 'Processes, memory, file systems and networking from the kernel side. My cooler driver uses kernel interfaces from user space; I haven’t written kernel code.' },
   { name: 'Containers and Kubernetes', why: 'Standard deployment substrate for infrastructure roles; not used in any project yet.' },
   { name: 'Windows hardening and PowerShell automation', why: 'A planned read-only audit script for Windows 11, mapped to CIS benchmark items.' },
   { name: 'Performance measurement', why: 'Profiling and benchmarking real code paths, not just simulations.' },

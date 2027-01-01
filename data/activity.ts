@@ -4,6 +4,7 @@
  * forks don't crowd out the work this site is about.
  */
 export const feedRepos: Readonly<Record<string, string>> = {
+  'asrock-rock-digital-linux': 'Linux userspace driver for a USB cooler display',
   'aarav-hyprland': 'Linux desktop installer in Bash and Python',
   'pull-up': 'Native iOS app with a Supabase backend',
   RoadPing: 'Push-to-talk app for nearby drivers, with location privacy',

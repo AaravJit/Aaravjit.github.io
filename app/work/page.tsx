@@ -10,11 +10,13 @@ export const metadata = pageMeta({
   path: '/work/',
 });
 
+const studies = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][projects.filter((p) => p.caseStudy).length];
+
 export default function WorkPage() {
   return (
     <>
       <PageHead title="Projects">
-        What each one does, what I did, how far along it is and what’s still missing. Five have full case studies.
+        What each one does, what I did, how far along it is and what’s still missing. {studies} have full case studies.
       </PageHead>
       <div className="wrap page-end">
         <nav aria-label="Projects by area" className="domains">
