@@ -1,38 +1,32 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import ProjectRow from '../../components/ProjectRow';
 import { PageHead } from '../../components/ui';
 import { domains, projects, type Domain } from '../../data/projects';
+import { pageMeta } from '../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Work',
-  description: 'Every project Aarav Jit has built, grouped by domain, with evidence, role, how the code was produced and known limitations.',
-  alternates: { canonical: '/work/' },
-};
+  description: 'Every project by Aarav Jit, with what it does, the evidence behind it, his role, current status and main limitation.',
+  path: '/work/',
+});
 
 export default function WorkPage() {
   return (
     <>
-      <PageHead eyebrow="Work" title="Projects, with the evidence and the gaps.">
-        Featured projects have full case studies. Smaller ones are summarized here. Each lists what I did, how the code was produced, and what is still missing.
+      <PageHead title="Projects">
+        What each one does, what I did, how far along it is and what’s still missing. Five have full case studies.
       </PageHead>
-      <div className="wrap" style={{ paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
-        <nav aria-label="Domains" className="filter-bar">
-          {(Object.keys(domains) as Domain[]).map((domain) => <a key={domain} className="chip" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }} href={`#domain-${domain}`}>{domains[domain].title}</a>)}
-        </nav>
-        <div className="grid grid-4" style={{ marginBottom: '3rem' }}>
+      <div className="wrap page-end">
+        <nav aria-label="Projects by area" className="domains">
           {(Object.keys(domains) as Domain[]).map((domain) => (
-            <section className="domain" key={domain} id={`domain-${domain}`} aria-labelledby={`h-${domain}`}>
-              <h2 id={`h-${domain}`} style={{ fontSize: '1.02rem' }}>{domains[domain].title}</h2>
-              <p>{domains[domain].summary}</p>
-              <ul>{projects.filter((p) => p.domains.includes(domain)).map((p) => <li key={p.slug}><Link href={`#${p.slug}`}>{p.name}</Link></li>)}</ul>
+            <section key={domain} id={`domain-${domain}`} aria-labelledby={`h-${domain}`}>
+              <h2 id={`h-${domain}`}>{domains[domain].title}</h2>
+              <ul>{projects.filter((p) => p.domains.includes(domain)).map((p) => <li key={p.slug}><Link href={`#${p.slug}`}>{p.name.replace(' (contributions)', '')}</Link></li>)}</ul>
             </section>
           ))}
-        </div>
-        <div className="project-list">
-          {projects.map((project) => <ProjectRow key={project.slug} project={project} headingLevel={2} />)}
-        </div>
-        <p className="muted small" style={{ marginTop: '2rem' }}>Not shown: private repositories I have not cleared for publication, and solo-app, a two-commit freelancer dashboard scaffold from February 2026 that isn’t substantial enough to feature.</p>
+        </nav>
+        <div className="project-list">{projects.map((project) => <ProjectRow key={project.slug} project={project} />)}</div>
+        <p className="muted small page-note">Not shown: private repositories and small experiments that aren’t substantial enough to judge.</p>
       </div>
     </>
   );

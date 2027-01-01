@@ -1,186 +1,200 @@
 import Link from 'next/link';
 import ActivityFeed from '../components/ActivityFeed';
+import Evidence from '../components/Evidence';
 import FocusOrderedList from '../components/focus/FocusOrderedList';
 import FocusSelector from '../components/focus/FocusSelector';
 import Fv from '../components/focus/Fv';
+import LabPreview from '../components/LabPreview';
+import ProjectFeature from '../components/ProjectFeature';
+import { ShotImage } from '../components/ProjectVisual';
 import RoleQualifications from '../components/RoleQualifications';
-import ProjectRow from '../components/ProjectRow';
-import { LiveDuration, LiveRange } from '../components/time/Live';
-import { Arrow, external, SectionHead } from '../components/ui';
+import { LiveRange } from '../components/time/Live';
+import { Code, external, SectionHead } from '../components/ui';
 import { decisions } from '../data/decisions';
+import { notes } from '../data/notes';
+import { basisLabels, practice } from '../data/practice';
 import { buildDisclosure, profile } from '../data/profile';
-import { domains, featuredProjects, projects, type Domain } from '../data/projects';
-import { resumeVariants } from '../data/resume';
+import { featuredProjects, projects } from '../data/projects';
+import { generalEvidence, recruiterRoleOrder, resumeVariants } from '../data/resume';
 import { education, employment } from '../data/timeline';
+import { pageMeta } from '../lib/meta';
 
-const walmart = employment[0];
-const arc = education[0];
+export const metadata = pageMeta({
+  title: 'Aarav Jit | IT support, systems, security and software',
+  description: 'Cybersecurity student in Sacramento seeking a first role in IT support, systems, security or software. Linux tooling, tested access control and documented troubleshooting.',
+  path: '/',
+});
+
+const terminal = { src: 'hyprland-terminal', alt: 'Terminal on Aarav’s desktop showing an earlier setup: Arch Linux, Hyprland, an AMD Ryzen 5 5600X, an NVIDIA GeForce RTX 4060 and 32 GB of memory' } as const;
+
+const bands = decisions.find((d) => d.excerpt?.code.includes('distance_band_for'))!;
+
+/** First sentence large, the rest as body text. */
+const splitPitch = (pitch: string) => {
+  const end = pitch.indexOf('. ') + 1;
+  return [pitch.slice(0, end), pitch.slice(end + 1)];
+};
+
+const TerminalShot = () => (
+  <figure className="visual hero-visual">
+    <div className="screen terminal"><ShotImage shot={terminal} eager sizes="(max-width: 960px) calc(100vw - 32px), 620px" /></div>
+    <figcaption>My earlier Arch Linux desktop, set up with <Link href="/projects/aarav-hyprland/">my installer</Link>. I now run Fedora Linux.</figcaption>
+  </figure>
+);
 
 export default function Home() {
-  const byDomain = (domain: Domain) => projects.filter((p) => p.domains.includes(domain) && p.slug !== 'portfolio');
+  const inFeed = projects.filter((p) => p.brief && p.caseStudy);
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="wrap">
-          <p className="eyebrow rise">{profile.location} · Open to early-career roles</p>
-          <h1 id="hero-title" className="rise rise-2" style={{ marginTop: '1.2rem' }}>{profile.name}</h1>
-          <p className="tagline rise rise-2">
-            <Fv view="general" as="span">Software. <b>Systems.</b> Infrastructure.</Fv>
-            {resumeVariants.map((v) => <Fv key={v.id} view={v.focus} as="span">{v.tagline[0]} <b>{v.tagline[1]}</b> {v.tagline[2]}</Fv>)}
-          </p>
-          <Fv view="general" as="p" className="lede rise rise-3">{profile.intro} {profile.why}</Fv>
-          {resumeVariants.map((v) => <Fv key={v.id} view={v.focus} as="p" className="lede">{v.summary}</Fv>)}
-          <div className="actions rise rise-4">
-            <Link className="btn btn-primary" href="/work/">Explore engineering work <Arrow /></Link>
-            <Fv view="general" as="span"><a className="btn" href="/resume/aarav-jit-resume.pdf" download>Download résumé</a></Fv>
-            {resumeVariants.map((v) => <Fv key={v.id} view={v.focus} as="span"><a className="btn" href={`/resume/${v.file}`} download>Download {v.label} résumé</a></Fv>)}
-            <a className="btn" href={profile.github} {...external}>GitHub ↗</a>
-            <a className="btn btn-ghost" href={profile.linkedin} {...external}>Contact on LinkedIn ↗</a>
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <h1 id="hero-title">{profile.name}</h1>
+            <Fv view="general">
+              <p className="hero-role">{profile.headline}</p>
+              <p className="hero-intro">{profile.intro}</p>
+            </Fv>
+            {resumeVariants.map((v) => {
+              const [lead, rest] = splitPitch(v.pitch);
+              return <Fv key={v.id} view={v.focus}><p className="hero-role">{lead}</p><p className="hero-intro">{rest}</p></Fv>;
+            })}
+            <div className="actions">
+              <Fv view="general" as="span"><a className="btn btn-primary" href="/resume/aarav-jit-resume.pdf" download>Download résumé</a></Fv>
+              {resumeVariants.map((v) => <Fv key={v.id} view={v.focus} as="span"><a className="btn btn-primary" href={`/resume/${v.file}`} download>Download {v.short} résumé</a></Fv>)}
+              <Link className="btn" href="/recruiters/">Recruiter summary</Link>
+            </div>
+            <p className="hero-contact">
+              <a href={profile.linkedin} {...external}>LinkedIn ↗</a>
+              <a href={profile.github} {...external}>GitHub ↗</a>
+              <span>{profile.location}</span>
+            </p>
           </div>
+          <div className="hero-side">
+            {(['general', 'it', 'systems'] as const).map((view) => <Fv key={view} view={view}><TerminalShot /></Fv>)}
+            <Fv view="software">
+              <figure className="visual">
+                <div className="screen"><ShotImage shot={{ src: 'pathway-job-fit', alt: 'Pathway job-fit page with a resume upload area and a job posting text box' }} sizes="(max-width: 900px) calc(100vw - 32px), 620px" /></div>
+                <figcaption>The job-fit page of <Link href="/projects/pathway/">Pathway</Link>, my resume-tailoring app.</figcaption>
+              </figure>
+            </Fv>
+            <Fv view="security">
+              <figure className="hero-code">
+                <Code code={bands.excerpt!.code} file="RoadPing migration 012" href={bands.excerpt!.href} />
+                <figcaption>Nearby drivers get one of four bands instead of a distance. <Link href={`/decisions/#${bands.id}`}>Why</Link></figcaption>
+              </figure>
+            </Fv>
+          </div>
+        </div>
+        <div className="wrap">
           <FocusSelector />
+          <Fv view="general"><Evidence items={generalEvidence} label="Evidence at a glance" /></Fv>
+          {resumeVariants.map((v) => <Fv key={v.id} view={v.focus}><Evidence items={v.evidence} label={`Evidence for ${v.label}`} /></Fv>)}
         </div>
       </section>
 
       {resumeVariants.map((v) => (
         <Fv key={v.id} view={v.focus}>
-          <section className="wrap" aria-labelledby={`focus-${v.focus}-title`} style={{ paddingBottom: 'clamp(2rem, 5vw, 3.5rem)' }}>
-            <div className="focus-panel">
-              <RoleQualifications variant={v} headingId={`focus-${v.focus}-title`} headingLevel={2} links="home" />
-              <p className="small muted">Same verified history in every view; only the emphasis changes. <Link href="/">Show the general portfolio</Link>.</p>
+          <section className="section" aria-labelledby={`focus-${v.focus}-title`}>
+            <div className="wrap split">
+              <SectionHead title={`Skills for ${v.label.toLowerCase().replace(/^it /, 'IT ')}`} id={`focus-${v.focus}-title`}>
+                Taken from the matching résumé. The history is the same in every view; only the emphasis changes.
+              </SectionHead>
+              <RoleQualifications variant={v} />
             </div>
           </section>
         </Fv>
       ))}
 
-      <section className="wrap" aria-label="At a glance" style={{ paddingBottom: 'clamp(3rem, 7vw, 5rem)' }}>
-        <dl className="facts">
-          <div className="fact"><dt>{arc.organization} · <LiveRange record={arc} /></dt><dd>Cybersecurity &amp; Information Assurance student</dd></div>
-          <div className="fact"><dt>{walmart.organization} · <LiveDuration record={walmart} /> · high-volume online order fulfillment</dt><dd>Working while I study and build</dd></div>
-          <div className="fact"><dt>Pathway, RoadPing and Pull Up keep access rules in Postgres, not just the API</dt><dd>Row-level security in three apps</dd></div>
-          <div className="fact"><dt>Aarav Hyprland backs up, validates, and rolls back on any failure</dt><dd>A Linux installer that can’t strand a machine</dd></div>
-        </dl>
-      </section>
-
-      <section className="section" aria-labelledby="domains-title">
-        <div className="wrap">
-          <SectionHead eyebrow="What I work on" title="Four areas, each backed by a project you can open." id="domains-title">
-            I’m looking for roles in software, systems and Linux, infrastructure, IT support and security. Here is the evidence for each.
-          </SectionHead>
-          <div className="grid grid-4">
-            {(Object.keys(domains) as Domain[]).map((domain) => (
-              <div className="domain" key={domain}>
-                <h3>{domains[domain].title}</h3>
-                <p>{domains[domain].summary}</p>
-                <ul>{byDomain(domain).map((p) => <li key={p.slug}><Link href={p.caseStudy ?? `/work/#${p.slug}`}>{p.name}</Link></li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section" aria-labelledby="work-title">
         <div className="wrap">
-          <div className="section-head section-head-row">
-            <div style={{ display: 'grid', gap: '0.9rem', maxWidth: 720 }}>
-              <p className="eyebrow">Selected work</p>
-              <h2 id="work-title">What I’ve built, how, and where it falls short.</h2>
-              <p>Every project lists its evidence, my role, how the code was produced, and its biggest current limitation.</p>
-            </div>
-            <Link className="text-link" href="/work/">All {projects.length} projects →</Link>
-          </div>
+          <SectionHead title="Selected projects" id="work-title" link={{ href: '/work/', label: `All ${projects.length} projects` }}>
+            {buildDisclosure.short} <Link href="/about/#how-i-build">How I build</Link>
+          </SectionHead>
           <FocusOrderedList
-            className="project-list"
+            className="features"
             general={featuredProjects.map((p) => p.slug)}
-            items={Object.fromEntries(projects.filter((p) => p.featured || resumeVariants.some((v) => v.projects.includes(p.slug))).filter((p) => p.slug !== 'portfolio').map((p) => [p.slug, <ProjectRow key={p.slug} project={p} />]))}
+            items={Object.fromEntries(inFeed.map((p) => [p.slug, <ProjectFeature key={p.slug} project={p} />]))}
           />
-          <p className="callout" style={{ marginTop: '1.5rem' }}><strong>How I build.</strong> {buildDisclosure.short} <Link href="/about/#how-i-build">More on how I work →</Link></p>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="lab-title">
-        <div className="wrap grid grid-2" style={{ alignItems: 'center', gap: 'clamp(2rem, 5vw, 4rem)' }}>
-          <div>
-            <p className="eyebrow">Engineering Lab <span className="badge badge-new" style={{ marginLeft: '0.5rem' }}>New</span></p>
-            <h2 id="lab-title" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.6rem)', margin: '0.9rem 0 1rem' }}>A job-queue simulator you can break.</h2>
-            <p className="lede">Change worker count, scheduling strategy, failure rate and retry backoff, and watch latency, throughput and dead letters respond. Deterministic, seeded, tested, and labeled as a simulation.</p>
-            <div className="actions" style={{ marginTop: '1.6rem' }}>
-              <Link className="btn btn-primary" href="/lab/scheduler/">Open the simulator <Arrow /></Link>
-              <Link className="btn" href="/notes/retries-and-backoff-in-a-simulator/">Read the write-up</Link>
-            </div>
-          </div>
-          <div className="card">
-            <p className="kicker">Why this lab</p>
-            <p>HireStudio’s worker claims jobs with a read-then-update and never retries a failure. The simulator models the design I would replace it with: bounded attempts, capped exponential backoff, jitter and a dead-letter state.</p>
-            <Link className="text-link" href="/decisions/#job-claims">Read the decision record →</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="decisions-title">
-        <div className="wrap">
-          <div className="section-head section-head-row">
-            <div style={{ display: 'grid', gap: '0.9rem', maxWidth: 720 }}>
-              <p className="eyebrow">Engineering decisions</p>
-              <h2 id="decisions-title">How I reason about tradeoffs.</h2>
-              <p>Short decision records from real repositories: context, options, decision, tradeoffs and result.</p>
-            </div>
-            <Link className="text-link" href="/decisions/">All {decisions.length} decisions →</Link>
-          </div>
-          <div className="grid grid-3">
-            {decisions.slice(0, 3).map((decision) => (
-              <Link key={decision.id} className="card card-link" href={`/decisions/#${decision.id}`}>
-                <span className="kicker">{decision.project}</span>
-                <h3>{decision.title}</h3>
-                <p>{decision.context.split('. ')[0]}.</p>
-              </Link>
+      <section className="section" aria-labelledby="practice-title">
+        <div className="wrap split">
+          <SectionHead title="Practical IT skills" id="practice-title" link={{ href: '/skills/', label: 'All skills, with evidence' }}>
+            I’m looking for my first professional technology role. This is what I can already do, and where each skill comes from.
+          </SectionHead>
+          <dl className="rows">
+            {practice.map((item) => (
+              <div key={item.area}>
+                <dt>{item.area}<span>{basisLabels[item.basis]}</span></dt>
+                <dd>{item.detail}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
       <section className="section" aria-labelledby="timeline-title">
-        <div className="wrap grid grid-2" style={{ gap: 'clamp(2rem, 5vw, 4rem)' }}>
-          <div>
-            <SectionHead eyebrow="Experience and education" title="Work, school and building, in parallel." id="timeline-title">
-              Retail operations taught me to work accurately under time pressure and to escalate early. Those habits carry straight into how I debug and ship.
-            </SectionHead>
-            <Link className="text-link" href="/timeline/">Full timeline with projects →</Link>
-          </div>
-          <ol className="timeline">
+        <div className="wrap split">
+          <SectionHead title="Experience and education" id="timeline-title" link={{ href: '/timeline/', label: 'Full timeline' }}>
+            Retail operations taught me to stay accurate under time pressure, explain problems plainly and escalate early.
+          </SectionHead>
+          <dl className="rows">
             {[...employment, ...education].map((record) => (
-              <li className="tl-item" key={record.id} data-kind={record.kind} style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
-                <div className="tl-body">
-                  <span className="kind">{record.kind === 'work' ? 'Work' : 'Education'}</span>
-                  <h3>{record.kind === 'work' ? record.title : record.organization}</h3>
-                  <p className="org">{record.kind === 'work' ? `${record.organization} · ${record.location}` : record.title}</p>
-                  <p className="tl-when" style={{ marginTop: '0.35rem' }}><LiveRange record={record} /></p>
-                </div>
-              </li>
+              <div key={record.id}>
+                <dt>{record.organization}<span>{record.start ? <LiveRange record={record} /> : record.startLabel}</span></dt>
+                <dd><b>{record.title}</b><br />{record.summary}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="lab-title">
+        <div className="wrap">
+          <SectionHead title="Engineering Lab and writing" id="lab-title" link={{ href: '/lab/', label: 'Open the Lab' }}>
+            Small experiments that run, and notes on problems from my own projects.
+          </SectionHead>
+          <div className="lab-grid">
+            <div>
+              <LabPreview />
+              <h3 className="lab-name"><Link href="/lab/scheduler/">Job-queue simulator</Link></h3>
+              <p>Change the worker count, scheduling order, failure rate and retry backoff, and see what happens to latency and dead letters. It models the fix for a race condition in one of my prototypes, with unit tests.</p>
+            </div>
+            <div>
+              <ul className="writing">
+                {notes.map((note) => <li key={note.slug}><Link href={`/notes/${note.slug}/`}>{note.title}</Link><span>{note.topics.join(', ')}</span></li>)}
+                <li><Link href="/decisions/">{decisions.length} architecture decision records</Link><span>Context, options, tradeoffs and result</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="activity-title">
-        <div className="wrap grid grid-2" style={{ gap: 'clamp(2rem, 5vw, 4rem)' }}>
-          <SectionHead eyebrow="Recent activity" title="What I pushed recently." id="activity-title">
-            Fetched live from GitHub’s public API when you load the page. Dates are GitHub’s, not the page’s.
+        <div className="wrap split">
+          <SectionHead title="Recent engineering work on GitHub" id="activity-title">
+            The projects on this site, by last push. Times come from GitHub’s API when you load the page.
           </SectionHead>
-          <ActivityFeed user={profile.githubUser} />
+          <div><ActivityFeed user={profile.githubUser} /></div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="contact-title">
-        <div className="wrap">
-          <SectionHead eyebrow="Contact" title="Hiring for software, systems, IT or security?" id="contact-title">
-            {profile.availability} The recruiter page has a one-screen summary and role-specific résumés.
-          </SectionHead>
-          <div className="actions">
-            <a className="btn btn-primary" href={profile.linkedin} {...external}>Message me on LinkedIn ↗</a>
-            <Link className="btn" href="/recruiters/">Recruiter summary</Link>
-            <Fv view="general" as="span"><a className="btn" href="/resume/aarav-jit-resume.pdf" download>Download résumé</a></Fv>
-            {resumeVariants.map((v) => <Fv key={v.id} view={v.focus} as="span"><a className="btn" href={`/resume/${v.file}`} download>Download {v.label} résumé</a></Fv>)}
+      <section className="section contact" aria-labelledby="contact-title">
+        <div className="wrap split">
+          <div className="section-head">
+            <h2 id="contact-title">Hiring for an entry-level role?</h2>
+            <p>{profile.availability}</p>
+            <div className="actions">
+              <a className="btn btn-primary" href={profile.linkedin} {...external}>Message me on LinkedIn ↗</a>
+              <Link className="btn" href="/recruiters/">Recruiter summary</Link>
+            </div>
           </div>
+          <ul className="downloads" aria-label="Résumés by role">
+            {recruiterRoleOrder.map((id) => resumeVariants.find((v) => v.id === id)!).map((v) => (
+              <li key={v.id}><a href={`/resume/${v.file}`} download><b>{v.label}</b><span>Résumé, PDF</span></a></li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

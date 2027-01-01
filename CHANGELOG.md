@@ -2,9 +2,30 @@
 
 Notable changes to the portfolio. Dates are in America/Los_Angeles.
 
-## Unreleased: portfolio rebuild (November 2026)
+## Unreleased: redesign and content update (December 2026)
 
-Prepared on branch `claude/project-thread-phnjy9`; not yet deployed.
+### Content
+- Walmart is now July 2024 to December 2026, stored to the day, with past-tense descriptions on every page and résumé. Regression tests hold the dates, the fixed duration and the wording.
+- Home page: one hero with evidence beside it, four featured projects told as problem, part, solution and result, a practical IT section and résumé downloads. Role views change the picture, evidence, skills and project order.
+- Practical IT section covers Fedora Linux as the primary system, the current desktop, firmware, drivers, storage, monitoring and USB power, all labeled as personal hands-on work. The IT support résumé gains a section with the same label.
+- Fall 2026 courses are listed by number, without claiming completion.
+- Recruiter page leads with a one-screen overview; role details open on request and the old deep links open the right one. Prints as one page.
+- One AI disclosure sentence with a link to the full explanation, instead of a disclaimer on every page.
+- Case studies open with a four-part summary and gain a section menu, real Pull Up simulator captures, a RoadPing diagram drawn to scale and what the Hyprland restore step can't undo. Absolute claims were checked against the repositories and qualified.
+- GitHub feed shows a chosen list of project repositories with GitHub's own push times.
+
+### Design
+- New visual system from my own desktop's palette: one variable typeface, flat surfaces, rows instead of cards, no blur or gradients. Larger type on very wide displays.
+- Résumés use Arial-compatible embedded fonts, real links and at least 9.5 pt text; IT support puts experience first.
+
+### Technical
+- Responsive WebP images through a small static loader, per-page canonical and link-preview data, new preview cards.
+- Dependencies updated within their ranges; `npm audit` reports 0.
+- Site check also fails on a missing preview image; the résumé build fails if a PDF is longer than one page.
+
+## November 2026: portfolio rebuild
+
+Released 2026-11-13.
 
 ### Platform and security
 - Upgraded Next.js 14.2 → 16.4 and React 18 → 19 to clear a critical Next.js advisory. Production dependencies report 0 known vulnerabilities (`npm audit --omit=dev`).

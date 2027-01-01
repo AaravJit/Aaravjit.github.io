@@ -16,7 +16,6 @@ export interface Decision {
   revisit?: string;
   excerpt?: { file: string; href?: string; code: string };
   /** True for work produced during the November 2026 portfolio rebuild, so it is not mistaken for older history. */
-  newWork?: boolean;
 }
 
 export const decisions: readonly Decision[] = [
@@ -56,7 +55,7 @@ RETURNS public.distance_band
     options: ['Check ownership in each API route.', 'Enable Postgres row-level security and let the database enforce ownership for every query.'],
     decision: 'Row-level security is enabled on all four tables, and every policy compares auth.uid() with the row owner.',
     tradeoffs: 'Policies are another thing to test, and a service-role key bypasses them, so it must never reach the client.',
-    result: 'A query from the browser can only ever return the signed-in user’s rows, whatever route issued it.',
+    result: 'A query made with the user’s own session returns only that user’s rows, whichever route issued it. Server code using the service-role key still has to check ownership itself.',
     excerpt: {
       file: 'supabase/migrations/…_pathway_schema.sql (private repository)',
       code: `alter table resume_versions enable row level security;
@@ -105,7 +104,7 @@ overallScore: Math.max(0, Math.min(100, Math.round(rawScore))),`,
     options: ['Add more exclusions to the substring check.', 'Read the PCI vendor ID that lspci -nn prints and fall back to word-boundary matches.'],
     decision: 'Map vendor IDs 10de, 1002 and 8086 to NVIDIA, AMD and Intel; use word-boundary regexes only when no ID is present.',
     tradeoffs: 'Depends on lspci -nn output format; the fallback still exists for unusual output.',
-    result: '“NVIDIA Corporation” no longer matches AMD, so the multi-GPU prompt only appears on machines that really have two vendors, and unattended installs no longer exit.',
+    result: '“NVIDIA Corporation” no longer matches AMD, so single-vendor machines skip the multi-GPU prompt and unattended installs can continue.',
     excerpt: {
       file: 'tools/detect-hardware.py',
       href: 'https://github.com/AaravJit/aarav-hyprland/blob/main/tools/detect-hardware.py',
@@ -121,14 +120,15 @@ for vendor_id, _device_id in re.findall(
   },
   {
     id: 'fail-closed',
-    title: 'Fail closed, then roll back automatically',
+    title: 'Back up first, then restore from an exit trap',
     project: 'Aarav Hyprland',
     projectHref: '/projects/aarav-hyprland/',
     context: 'An installer that rewrites a working desktop can leave a machine unusable halfway through.',
-    options: ['Print manual recovery steps.', 'Back up first and restore from an EXIT trap on any failure.'],
-    decision: 'install.sh runs under set -Eeuo pipefail, takes a SHA-256 checksummed backup and the prior state of each systemd unit, and restores it if the script exits non-zero, including a failed hyprctl configerrors check.',
-    tradeoffs: 'Install takes longer and uses disk for backups; a bug in the restore path itself would be serious, so restore.sh can also be run by hand.',
-    result: 'A failed install returns the machine to its previous configuration without manual steps.',
+    options: ['Print manual recovery steps.', 'Back up first and restore from an EXIT trap when a later step fails.'],
+    decision: 'install.sh runs under set -Eeuo pipefail, takes a SHA-256 checksummed backup and the prior state of each systemd unit, and restores it if the script exits non-zero after that point, including a failed hyprctl configerrors check.',
+    tradeoffs: 'Install takes longer and uses disk for backups. A trap can’t run after a power loss or SIGKILL, and packages installed by pacman stay installed, so restore.sh can also be run by hand.',
+    result: 'When a step fails after the backup, the managed config files and systemd unit states go back to how they were, without manual steps in the normal case.',
+    revisit: 'The trap hides errors from the restore step itself. It should report them and point to restore.sh.',
     excerpt: {
       file: 'install.sh',
       href: 'https://github.com/AaravJit/aarav-hyprland/blob/main/install.sh',
@@ -206,6 +206,5 @@ public var maxPlausibleAcceleration: Double = 16 // m/s²`,
     decision: 'Upgraded to Next.js 16 and React 19 and kept output: export for GitHub Pages. Durations and GitHub activity are computed in the browser, so the static HTML never claims a date-dependent value it cannot keep current.',
     tradeoffs: 'A framework major upgrade in the same change as a redesign; mitigated by type checks, unit tests, a link and metadata checker on the built output, and Lighthouse runs.',
     result: 'npm audit reports no production vulnerabilities after the upgrade. Remaining dev-only advisories are listed in the changelog.',
-    newWork: true,
   },
 ];

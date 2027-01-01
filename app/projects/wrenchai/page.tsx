@@ -1,22 +1,23 @@
-import type { Metadata } from 'next';
-import Image from 'next/image';
 import CaseStudy from '../../../components/CaseStudy';
-import { projectBySlug } from '../../../data/projects';
+import { ShotImage } from '../../../components/ProjectVisual';
+import { projectBySlug, type Shot } from '../../../data/projects';
+import { pageMeta } from '../../../lib/meta';
 
 const project = projectBySlug('wrenchai');
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'WrenchAI case study',
   description: 'WrenchAI, a live aviation-maintenance study platform built on Base44: verbal-exam practice, written-test prep, practical checklists and progress tracking, specified and tested by Aarav Jit.',
-  alternates: { canonical: '/projects/wrenchai/' },
-  openGraph: { type: 'article', title: 'WrenchAI case study', url: '/projects/wrenchai/', images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Aarav Jit' }] },
-};
+  path: '/projects/wrenchai/',
+  card: 'wrenchai',
+  type: 'article',
+});
 
-const shot = (src: string, alt: string, caption: string, priority = false) => (
-  <>
-    <figure className="shot"><Image src={src} width={1600} height={1071} sizes="(max-width: 920px) calc(100vw - 32px), 860px" alt={alt} priority={priority} /></figure>
+const shot = (src: Shot['src'], alt: string, caption: string) => (
+  <figure className="visual">
+    <div className="screen"><ShotImage shot={{ src, alt }} sizes="(max-width: 960px) calc(100vw - 32px), 860px" /></div>
     <figcaption>{caption}</figcaption>
-  </>
+  </figure>
 );
 
 export default function WrenchAICaseStudy() {
@@ -29,7 +30,7 @@ export default function WrenchAICaseStudy() {
           id: 'problem', label: 'Problem', title: 'Three subject areas, several kinds of exam',
           body: <>
             <p>Aviation-maintenance students prepare for written tests and for oral and practical exams across three knowledge areas. Study material tends to be split by format, so the student has to stitch their own plan together.</p>
-            {shot('/wrenchai-landing.webp', 'WrenchAI landing page showing a simulated verbal-exam question, answer feedback, and study product introduction', 'The public landing page, centered on AI-assisted verbal practice.', true)}
+            {shot('wrenchai-landing', 'WrenchAI landing page showing a simulated verbal-exam question, answer feedback, and study product introduction', 'The public landing page, centered on AI-assisted verbal practice.')}
           </>,
         },
         {
@@ -48,14 +49,14 @@ export default function WrenchAICaseStudy() {
           id: 'product', label: 'Product', title: 'One workspace for every study mode',
           body: <>
             <p>The authenticated dashboard keeps General, Airframe and Powerplant in view while the learner moves between Practice, Written Test, Weak Spot Drill, Practical Prep, Reference Library and Career Tools. Performance, Recent Sessions and Topic Progress fill in as sessions are completed; the screenshot is a fresh account, so it shows the empty states a new user sees first.</p>
-            {shot('/wrenchai-dashboard.webp', 'WrenchAI dashboard showing study navigation, performance tabs, and General, Airframe, and Powerplant practice sections', 'Authenticated dashboard.')}
+            {shot('wrenchai-dashboard', 'WrenchAI dashboard showing study navigation, performance tabs, and General, Airframe, and Powerplant practice sections', 'Authenticated dashboard.')}
             <p>Written Test Prep gives each section its own session card with topic labels, question counts and estimated time. Practical Prep breaks readiness into trackable checklists such as corrosion control, inspection, weight and balance, and fluid lines and fittings.</p>
-            {shot('/wrenchai-written-test-prep.webp', 'WrenchAI Written Test Prep page with General, Airframe, and Powerplant quiz cards', 'Written practice organized by section.')}
-            {shot('/wrenchai-practical-prep.webp', 'WrenchAI Practical Prep interface showing General practical-project readiness and checklist items', 'Practical-project readiness as a checklist.')}
+            {shot('wrenchai-written-test-prep', 'WrenchAI Written Test Prep page with General, Airframe, and Powerplant quiz cards', 'Written practice organized by section.')}
+            {shot('wrenchai-practical-prep', 'WrenchAI Practical Prep interface showing General practical-project readiness and checklist items', 'Practical-project readiness as a checklist.')}
           </>,
         },
         {
-          id: 'status', label: 'Status', title: 'Live, with honest limits',
+          id: 'status', label: 'Status', title: 'Live, with limits',
           body: <>
             <ul className="checklist"><li>Live with public sign-up and authenticated study areas.</li></ul>
             <ul className="checklist todo">

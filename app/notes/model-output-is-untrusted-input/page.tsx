@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Article from '../../../components/Article';
 import { Code } from '../../../components/ui';
+import { pageMeta } from '../../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Model output is untrusted input',
   description: 'Why Pathway validates every field of a language model’s JSON response on the server, and how the prompt and the validator enforce the same rule.',
-  alternates: { canonical: '/notes/model-output-is-untrusted-input/' },
-  openGraph: { type: 'article', title: 'Model output is untrusted input', url: '/notes/model-output-is-untrusted-input/', images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Aarav Jit' }] },
-};
+  path: '/notes/model-output-is-untrusted-input/',
+  type: 'article',
+});
 
 const sanitize = `function sanitizeResult(value: unknown): JobFitResult {
   const source = value && typeof value === "object" ? (value as Record<string, unknown>) : {};

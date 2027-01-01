@@ -36,15 +36,14 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="wrap nav">
         <Link className="brand" href="/" aria-label="Aarav Jit, home">
-          <span className="brand-mark" aria-hidden="true">AJ</span>
-          <span>Aarav Jit</span>
+          Aarav Jit
         </Link>
         <nav aria-label="Primary">
           <div id="primary-nav" className={`nav-links${open ? ' open' : ''}`}>
             {nav.map((item) => (
               <Link key={item.href} href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</Link>
             ))}
-            <Link href="/recruiters/" aria-current={isCurrent('/recruiters/') ? 'page' : undefined} onClick={() => setOpen(false)}>Résumé</Link>
+            <Link href="/recruiters/" aria-current={isCurrent('/recruiters/') ? 'page' : undefined} onClick={() => setOpen(false)}>For recruiters</Link>
           </div>
         </nav>
         <div className="nav-tools">

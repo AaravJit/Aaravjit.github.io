@@ -88,7 +88,10 @@ try {
     await page.emulateMedia({ media: 'print', colorScheme: 'light' });
     if (contact) await page.evaluate((c) => { document.querySelector('[class*="contact"]').textContent = c; }, contact);
     await page.evaluate(() => document.fonts.ready);
-    return stampDates(await page.pdf({ format: 'Letter', preferCSSPageSize: true, printBackground: false, tagged: true, outline: true }));
+    const pdf = await page.pdf({ format: 'Letter', preferCSSPageSize: true, printBackground: false, tagged: true, outline: true });
+    const pages = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+    if (pages !== 1) throw new Error(`/resume/${id}/ prints on ${pages} pages; every résumé must fit on one`);
+    return stampDates(pdf);
   };
 
   for (const { id, file } of variants) {

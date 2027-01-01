@@ -1,20 +1,22 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import ArchitectureDiagram from '../../../components/ArchitectureDiagram';
+import BandsFigure from '../../../components/BandsFigure';
 import CaseStudy from '../../../components/CaseStudy';
 import { Code, external } from '../../../components/ui';
 import { projectBySlug } from '../../../data/projects';
+import { pageMeta } from '../../../lib/meta';
 
 const project = projectBySlug('roadping');
 const repo = project.repository!;
 const file = (path: string) => `${repo}/blob/main/${path}`;
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'RoadPing case study',
   description: 'How RoadPing shows nearby drivers and carries push-to-talk voice without exposing anyone’s location: no client access to coordinates, distance bands, private zones and expiring presence.',
-  alternates: { canonical: '/projects/roadping/' },
-  openGraph: { type: 'article', title: 'RoadPing case study', url: '/projects/roadping/', images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Aarav Jit' }] },
-};
+  path: '/projects/roadping/',
+  card: 'roadping',
+  type: 'article',
+});
 
 const band = `CREATE OR REPLACE FUNCTION private.distance_band_for(p_distance_m double precision)
 RETURNS public.distance_band
@@ -39,19 +41,19 @@ export default function RoadPingCaseStudy() {
   return (
     <CaseStudy
       project={project}
-      lede="A live, map-first voice app for drivers. Tap Start, become visible to drivers within your chosen range, and hold a button to talk to them or to a private Drive Room, without anyone learning where you are."
+      lede="A live, map-first voice app for drivers. Tap Start, become visible to drivers within your chosen range, and hold a button to talk to them or to a private Drive Room, without the app giving out your exact position."
       sections={[
         {
           id: 'problem', label: 'Problem', title: 'Talk to the drivers around you without telling them where you live',
           body: <>
             <p>Drivers on the same road, at the same meet or in the same convoy have no quick way to talk. Group chats need typing, and sharing a live location with strangers is a real safety risk.</p>
-            <p><strong>Why it matters:</strong> the product is about proximity, so the location data is the product’s most dangerous asset. RoadPing had to make nearby drivers visible and reachable while making sure nobody could learn another user’s position, find their home, or keep tracking them after they stop.</p>
+            <p><strong>Why it matters:</strong> the product is about proximity, so the location data is the product’s most dangerous asset. RoadPing had to make nearby drivers visible and reachable while making it hard to learn another user’s position, find their home, or keep tracking them after they stop.</p>
           </>,
         },
         {
           id: 'requirements', label: 'Constraints', title: 'Rules the server enforces, not the UI',
           body: <ul>
-            <li>No client role can read raw coordinates, ever.</li>
+            <li>No client role can read raw coordinates.</li>
             <li>Nobody is visible near a place they marked private (home, work, custom zones).</li>
             <li>Presence expires on its own; no location history is kept.</li>
             <li>Blocking is mutual, and blocked or banned users are filtered inside the query.</li>
@@ -90,6 +92,7 @@ export default function RoadPingCaseStudy() {
           id: 'decision', label: 'Key decision', title: 'From a rounded distance to a held distance band',
           body: <>
             <p>The first version returned each nearby driver’s distance rounded to 50 m and ordered the list by exact distance. That looks harmless, but an attacker with a GPS spoofer and patience can poll it from several positions and trilaterate a person. The repository’s threat model lists every channel that leaked precision: repeated polling, a client-chosen range parameter, session restarts at different ranges, ordering, and even a map pin drawn along an invented bearing.</p>
+            <BandsFigure />
             <p>The redesign (migration <a href={file('supabase/migrations/20260930000012_privacy_safe_proximity.sql')} {...external}>012</a>, with a <a href={file('docs/PHASE2_PROXIMITY_PRIVACY.md')} {...external}>written design and threat model</a>):</p>
             <ul>
               <li>Clients get one of four bands: within 800 m, 0.8–1.6 km, 1.6–3.2 km, or beyond. Both positions are snapped to a ~250 m grid before any distance is computed.</li>
@@ -106,7 +109,7 @@ export default function RoadPingCaseStudy() {
           id: 'security', label: 'Security', title: 'The rest of the privacy model',
           body: <>
             <h3>Private zones and mutual blocking</h3>
-            <p>Users save home, work or custom zones. A PostGIS <code>ST_DWithin</code> check runs when a session starts and on every location update, so nobody goes live near a place they marked private. Blocking works in both directions.</p>
+            <p>Users save home, work or custom zones. A PostGIS <code>ST_DWithin</code> check runs when a session starts and on every location update, so a session can’t start or continue near a place someone marked private. Blocking works in both directions.</p>
             <h3>Presence that disappears on its own</h3>
             <p>A 12-second heartbeat, a 25-second expiry and a one-minute pg_cron sweep. No location history is stored.</p>
             <h3>Locked-down functions</h3>
@@ -130,7 +133,6 @@ export default function RoadPingCaseStudy() {
               <li>Test on real iPhones.</li>
               <li>Open nearby audio is held back until channels can be assigned by area on the server.</li>
             </ul>
-            <p>The code was produced with AI coding agents on reviewed branches; the privacy requirements and the review of each change were mine.</p>
           </>,
         },
       ]}

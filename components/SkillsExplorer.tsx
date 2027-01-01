@@ -21,7 +21,7 @@ export default function SkillsExplorer() {
         if (!skills.length) return null;
         return (
           <section className="skill-group" key={group.id} id={group.id} aria-labelledby={`sg-${group.id}`}>
-            <h2 id={`sg-${group.id}`} style={{ fontSize: '1.05rem' }}>{group.title}</h2>
+            <h3 id={`sg-${group.id}`}>{group.title}</h3>
             <ul className="skill-rows">
               {skills.map((skill) => (
                 <li key={skill.name}>

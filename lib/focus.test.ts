@@ -40,7 +40,7 @@ describe('orderProjects', () => {
   });
   it('puts the role’s projects first and keeps the rest', () => {
     expect(orderProjects(general, 'software', available)).toEqual(['pathway', 'pull-up', 'roadping', 'aarav-hyprland']);
-    expect(orderProjects(general, 'it', available)).toEqual(['aarav-hyprland', 'wrenchai', 'pathway', 'pull-up', 'roadping']);
+    expect(orderProjects(general, 'it', available)).toEqual(['aarav-hyprland', 'wrenchai', 'pull-up', 'pathway', 'roadping']);
   });
   it('never drops a general project', () => {
     for (const f of focusKeys) for (const slug of general) expect(orderProjects(general, f, available)).toContain(slug);

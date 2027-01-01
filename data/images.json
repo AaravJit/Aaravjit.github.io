@@ -1,0 +1,119 @@
+{
+  "hyprland-desktop": {
+    "width": 3440,
+    "height": 1440,
+    "widths": [
+      320,
+      480,
+      828,
+      1280,
+      1920
+    ]
+  },
+  "hyprland-terminal": {
+    "width": 950,
+    "height": 398,
+    "widths": [
+      320,
+      480,
+      828,
+      950
+    ]
+  },
+  "pathway-job-fit": {
+    "width": 2160,
+    "height": 1350,
+    "widths": [
+      320,
+      480,
+      828,
+      1280,
+      1920
+    ]
+  },
+  "pathway-landing": {
+    "width": 2160,
+    "height": 1350,
+    "widths": [
+      320,
+      480,
+      828,
+      1280,
+      1920
+    ]
+  },
+  "pull-up-live-drive": {
+    "width": 1206,
+    "height": 2622,
+    "widths": [
+      320,
+      480,
+      828,
+      1206
+    ]
+  },
+  "pull-up-meets": {
+    "width": 1206,
+    "height": 2622,
+    "widths": [
+      320,
+      480,
+      828,
+      1206
+    ]
+  },
+  "pull-up-summary": {
+    "width": 1206,
+    "height": 2622,
+    "widths": [
+      320,
+      480,
+      828,
+      1206
+    ]
+  },
+  "wrenchai-dashboard": {
+    "width": 1600,
+    "height": 1071,
+    "widths": [
+      320,
+      480,
+      828,
+      1280,
+      1600
+    ]
+  },
+  "wrenchai-landing": {
+    "width": 1600,
+    "height": 1071,
+    "widths": [
+      320,
+      480,
+      828,
+      1280,
+      1600
+    ]
+  },
+  "wrenchai-practical-prep": {
+    "width": 1600,
+    "height": 1071,
+    "widths": [
+      320,
+      480,
+      828,
+      1280,
+      1600
+    ]
+  },
+  "wrenchai-written-test-prep": {
+    "width": 1600,
+    "height": 1071,
+    "widths": [
+      320,
+      480,
+      828,
+      1280,
+      1600
+    ]
+  }
+}

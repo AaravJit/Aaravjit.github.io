@@ -30,7 +30,7 @@ export function RelativeTime({ iso }: { iso: string }) {
   const today = useCivilToday();
   const date = new Date(iso);
   const exact = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'short', day: 'numeric' }).format(date);
-  return <time dateTime={iso} title={exact}>{today ? `${relativeDays(date)} · ${exact}` : exact}</time>;
+  return <time dateTime={iso} title={exact}>{today ? `${relativeDays(date)}, ${exact}` : exact}</time>;
 }
 
 /** "Jun 2024 – Present · 2 years, 5 months". The range alone is static; the duration is added live. */
@@ -38,6 +38,7 @@ export function LiveRange({ record }: { record: DatedRange }) {
   const today = useCivilToday();
   const start = record.start ? toDateTimeAttribute(parsePartialDate(record.start)) : undefined;
   const fixed = describeRange(record, { year: 9999, month: 12, day: 31 });
-  const live = today ? describeRange(record, today).live : null;
-  return <><time dateTime={start}>{fixed.range}</time>{live && <span className="live"> · {live}</span>}</>;
+  // A record that starts and ends at the same point is an event, not a span.
+  const live = today && record.start !== record.end ? describeRange(record, today).live : null;
+  return <><time dateTime={start}>{fixed.range}</time>{live && <span className="live"> ({live})</span>}</>;
 }

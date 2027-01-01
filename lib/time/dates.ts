@@ -214,6 +214,11 @@ export interface DatedRange {
   /** Human label for an imprecise start, such as "Fall 2026". Shown instead of the formatted start. */
   startLabel?: string;
   endLabel?: string;
+  /**
+   * Show a day-precision range as month and year ("Jul 2024 – Dec 2026"). The stored dates,
+   * the dateTime attribute and the duration keep their full precision.
+   */
+  display?: 'month';
 }
 
 export interface DescribedRange {
@@ -228,10 +233,11 @@ export interface DescribedRange {
 export function describeRange(record: DatedRange, today: CivilDate): DescribedRange {
   const start = record.start ? parsePartialDate(record.start) : null;
   const end = record.end ? parsePartialDate(record.end) : null;
-  const startText = record.startLabel ?? (start ? formatPartialDate(start, 'short') : 'Date not verified');
-  const endText = record.endLabel ?? (end ? formatPartialDate(end, 'short') : 'Present');
+  const shown = (date: PartialDate) => formatPartialDate(record.display === 'month' ? { year: date.year, month: date.month } : date, 'short');
+  const startText = record.startLabel ?? (start ? shown(start) : 'Date not verified');
+  const endText = record.endLabel ?? (end ? shown(end) : 'Present');
   const duration = measureDuration(start, end, today);
-  const range = start && end && toDateTimeAttribute(start) === toDateTimeAttribute(end) ? startText : `${startText} – ${endText}`;
+  const range = start && end && startText === endText ? startText : `${startText} – ${endText}`;
 
   if (duration.status === 'upcoming') return { range, stable: `Starts ${startText}`, live: `Starts ${startText}`, status: duration.status };
   if (duration.status === 'unknown') return { range, stable: 'Date not verified', live: null, status: duration.status };

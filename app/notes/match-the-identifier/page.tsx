@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Article from '../../../components/Article';
 import { Code } from '../../../components/ui';
+import { pageMeta } from '../../../lib/meta';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Match the identifier, not the name',
   description: 'A GPU detector that found AMD on every machine because “Corporation” contains “ati”, and the general rule for parsing command-line tool output.',
-  alternates: { canonical: '/notes/match-the-identifier/' },
-  openGraph: { type: 'article', title: 'Match the identifier, not the name', url: '/notes/match-the-identifier/', images: [{ url: '/social-preview.png', width: 1200, height: 630, alt: 'Aarav Jit' }] },
-};
+  path: '/notes/match-the-identifier/',
+  type: 'article',
+});
 
 const before = `if (
     "amd" in lowered
@@ -46,7 +46,7 @@ export default function Note() {
       <h2>The general rule</h2>
       <p>When a tool prints both a human-readable name and a stable machine identifier, match on the identifier. The name is for people and can contain anything; the identifier exists so that programs don’t have to guess. The same rule applies well beyond lspci: match USB devices on vendor and product IDs, disks on UUIDs rather than <code>/dev/sdX</code>, network interfaces on MAC address or a stable name rather than probe order, and services on unit names rather than log text.</p>
       <p>A second, smaller lesson: substring checks on short tokens are almost always a bug waiting for the right input. Three letters will appear inside some ordinary word.</p>
-      <p>The rest of the installer, including its dry run and automatic rollback, is in the <Link href="/projects/aarav-hyprland/">Aarav Hyprland case study</Link>.</p>
+      <p>The rest of the installer, including its dry run, backup and restore, is in the <Link href="/projects/aarav-hyprland/">Aarav Hyprland case study</Link>.</p>
     </Article>
   );
 }
