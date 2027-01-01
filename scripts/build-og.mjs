@@ -21,7 +21,7 @@ if (!existsSync(out)) { console.error('Build first: npm run build'); process.exi
 const phones = ['pull-up-live-drive', 'pull-up-summary', 'pull-up-meets'];
 const cards = {
   default: { title: 'Aarav Jit', text: 'Cybersecurity student looking for a first role in IT support, systems, security or software.', images: ['hyprland-terminal'], width: 560 },
-  'asrock-rock-digital-linux': { title: 'Rock Digital Linux Driver', text: 'An unofficial driver that puts the CPU temperature on a liquid cooler’s USB display.', figure: '/projects/asrock-rock-digital-linux/', selector: '.flow-steps', width: 400 },
+  'asrock-rock-digital-linux': { title: 'Rock Digital Linux Driver', text: 'An unofficial driver that puts the CPU temperature on a liquid cooler’s USB display.', figure: '/', selector: '.flow-compact .flow-steps', width: 400 },
   'aarav-hyprland': { title: 'Aarav Hyprland', text: 'A Linux desktop installer that detects the hardware, checks the config and backs up first.', images: ['hyprland-desktop'], width: 600 },
   'pull-up': { title: 'Pull Up', text: 'A native iOS app whose privacy rules are enforced and tested in the database.', images: phones, width: 640 },
   roadping: { title: 'RoadPing', text: 'Push-to-talk for nearby drivers. The server returns distance bands, not positions.', figure: '/projects/roadping/', width: 580 },
@@ -50,6 +50,7 @@ try {
         #og p { font-size: 27px; line-height: 1.32; color: var(--ink-2); margin-top: 24px; text-wrap: balance; }
         #og .by { color: var(--accent); font-size: 22px; }
         #og .pic img { width: 100%; border: 1px solid var(--line-strong); border-radius: 8px; }
+        #og .flow-steps { zoom: 0.86; }
         #og .many { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         #og .many img { border-radius: 18px; }`;
       document.head.append(style);

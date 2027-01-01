@@ -4,16 +4,16 @@ import { useEffect, useRef } from 'react';
 
 const steps = [
   { layer: 'Kernel', name: 'CPU sensor', via: 'k10temp, Tctl', value: '39.2°C', detail: 'The kernel’s k10temp driver reads the AMD CPU’s control temperature.' },
-  { layer: 'Kernel to user space', name: 'hwmon', via: '/sys/class/hwmon', value: '39200', detail: 'The reading appears as a file, in thousandths of a degree.' },
+  { layer: 'Kernel interface', name: 'hwmon', via: '/sys/class/hwmon', value: '39200', detail: 'The reading appears as a file, in thousandths of a degree.' },
   { layer: 'User space', name: 'Python service', via: 'rock-display.py, systemd', value: '39', detail: 'The service checks the range, rounds it and builds a 65-byte report.' },
-  { layer: 'User space to USB', name: 'USB HID', via: '/dev/hidrawN, 26ce:0a14', value: '20 01 00 00 00 00 27', detail: 'The report goes out through hidraw. 0x27 is 39 in hexadecimal.' },
+  { layer: 'USB', name: 'USB HID', via: '/dev/hidrawN, 26ce:0a14', value: '20 01 00 00 00 00 27', detail: 'The report goes out through hidraw. 0x27 is 39 in hexadecimal.' },
   { layer: 'Cooler', name: 'AIO display', via: 'Rock 360 Digital', value: '39°C', detail: 'The display shows the number and sends back a reply, which the service waits for.' },
 ] as const;
 
 /**
  * One temperature update, from the CPU sensor to the cooler. The numbers are the example values in
- * the driver's unit tests and PROTOCOL.md. Steps run across when the container is wide and down
- * when it is narrow; they light up in order once, the first time the diagram is seen.
+ * the driver's unit tests and PROTOCOL.md. The compact form runs across when its container is
+ * wide; otherwise steps run down. They light up in order once, the first time the diagram is seen.
  */
 export default function RockFlow({ detailed = false }: { detailed?: boolean }) {
   const ref = useRef<HTMLElement>(null);
@@ -29,7 +29,7 @@ export default function RockFlow({ detailed = false }: { detailed?: boolean }) {
     return () => observer.disconnect();
   }, []);
   return (
-    <figure className="visual flow" ref={ref}>
+    <figure className={detailed ? 'visual flow' : 'visual flow flow-compact'} ref={ref}>
       <ol className="flow-steps" aria-label="Path of one temperature update, from the CPU sensor to the cooler’s display">
         {steps.map((step) => (
           <li key={step.name}>

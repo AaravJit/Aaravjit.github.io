@@ -299,16 +299,17 @@ figcaption a { color: var(--accent); }
 .flow-layer, .flow-via { color: var(--ink-3); font-size: 0.88rem; }
 .flow-layer, .flow-detail { grid-column: 1 / -1; }
 .flow-via { grid-column: 1; overflow-wrap: anywhere; }
-.flow-value.flow-value { grid-column: 2; grid-row: 2 / span 2; align-self: center; max-width: 7.5rem; padding: 0.25rem 0.5rem; color: var(--accent); font-size: 0.9rem; text-align: right; overflow-wrap: normal; }
+.flow-value.flow-value { grid-column: 2; grid-row: 2 / span 2; align-self: center; padding: 0.25rem 0.5rem; color: var(--accent); font-size: 0.9rem; text-align: right; overflow-wrap: normal; }
 .flow-detail { color: var(--ink-2); font-size: 0.95rem; line-height: 1.5; margin-top: 0.4rem; }
 .flow-steps li + li::before { content: ''; position: absolute; left: 50%; top: calc(-1.6rem - 1px); width: 2px; height: 1.6rem; background: var(--line-strong); }
 .flow-steps li + li::after { content: ''; position: absolute; left: calc(50% - 4px); top: -8px; border: 5px solid transparent; border-top: 7px solid var(--line-strong); border-bottom: 0; }
+@container (max-width: 480px) { .flow-value.flow-value { max-width: 7.5rem; } }
 @container (min-width: 800px) {
-  .flow-steps, .prose .flow-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
-  .flow-steps li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(2.5rem, auto) minmax(3.1rem, auto); padding: 0.85rem; }
-  .flow-value.flow-value { grid-column: 1; grid-row: auto; justify-self: start; max-width: none; text-align: left; }
-  .flow-steps li + li::before { left: calc(-1.5rem - 1px); top: 50%; width: 1.5rem; height: 2px; }
-  .flow-steps li + li::after { left: -8px; top: calc(50% - 4px); border: 5px solid transparent; border-left: 7px solid var(--line-strong); border-right: 0; }
+  .flow-compact .flow-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+  .flow-compact li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(2.5rem, auto) minmax(3.1rem, auto); padding: 0.85rem; }
+  .flow-compact .flow-value.flow-value { grid-column: 1; grid-row: auto; justify-self: start; max-width: 8.2rem; text-align: left; }
+  .flow-compact li + li::before { left: calc(-1.5rem - 1px); top: 50%; width: 1.5rem; height: 2px; }
+  .flow-compact li + li::after { left: -8px; top: calc(50% - 4px); border: 5px solid transparent; border-left: 7px solid var(--line-strong); border-right: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .flow[data-seen] li { animation: flow-step 0.9s var(--ease) both; }
