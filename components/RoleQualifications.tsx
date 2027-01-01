@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { projects } from '../data/projects';
-import { resumeProjects, type ResumeVariant } from '../data/resume';
+import { bulletsFor, resumeProjects, type ResumeVariant } from '../data/resume';
 
 const projectLink = (slug: string) => projects.find((p) => p.slug === slug)?.caseStudy ?? `/work/#${slug}`;
 
@@ -16,7 +16,7 @@ export default function RoleQualifications({ variant, withProjects = false }: { 
         {withProjects && variant.handsOn && <div><dt>Personal hands-on IT</dt><dd>{variant.handsOn.join(' ')}</dd></div>}
         {withProjects && variant.projects.map((slug) => {
           const project = resumeProjects[slug];
-          return <div key={slug}><dt><Link href={projectLink(slug)}>{project.name.split(':')[0]}</Link></dt><dd>{project.bullets[0]}</dd></div>;
+          return <div key={slug}><dt><Link href={projectLink(slug)}>{project.name.split(':')[0]}</Link></dt><dd>{bulletsFor(variant, slug)[0]}</dd></div>;
         })}
       </dl>
       <p className="role-links">

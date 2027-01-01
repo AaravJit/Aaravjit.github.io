@@ -131,8 +131,9 @@ export default function RockDriverCaseStudy() {
             <h3>Limit what gets sent</h3>
             <p>The code can send only two report types, identification and temperature, and rejects readings outside 0–125°C. Firmware, pump, fan and lighting commands are not implemented. Before writing, it confirms that the file it opened is still the device it found:</p>
             <Code file="rock-display.py" href={file('rock-display.py')} code={openDevice} />
-            <h3>What could be tighter</h3>
-            <p>The unit has no <code>DeviceAllow</code> list or system call filter yet, so device access rests on file permissions alone. The installer itself needs root, and its steps are short enough to read first.</p>
+            <h3>Possible future improvements</h3>
+            <p>Today, device access is limited in two places: the driver only looks for this USB vendor and product ID, and udev gives the service’s group permission for this device alone. systemd could add a second layer, with a <code>DeviceAllow</code> list that blocks other device files and a system call filter. Neither is implemented yet.</p>
+            <p>The installer itself needs root, and its steps are short enough to read first.</p>
           </>,
         },
         {
@@ -180,7 +181,7 @@ export default function RockDriverCaseStudy() {
           id: 'next', label: 'Next', title: 'Next steps',
           body: <ul>
             <li>Check startup after a reboot, and recovery after suspend and a USB disconnect, then record the results.</li>
-            <li>Add a device allowlist and a system call filter to the service.</li>
+            <li>Consider systemd-level device restrictions and system call filtering as a second layer.</li>
             <li>Run the unit tests in GitHub Actions on every push.</li>
             <li>Get reports from people with other Rock Digital coolers before claiming support for them.</li>
           </ul>,

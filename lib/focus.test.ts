@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resumeProjects, resumeVariants } from '../data/resume';
+import { bulletsFor, DRIVER, resumeProjects, resumeVariants } from '../data/resume';
 import { focusHref, focusKeys, focusScript, orderProjects, parseFocus, resumeFileFor, variantForFocus } from './focus';
 
 describe('parseFocus', () => {
@@ -28,7 +28,18 @@ describe('role data', () => {
   it('has one variant per focus, each naming projects that exist', () => {
     expect(new Set(resumeVariants.map((v) => v.focus)).size).toBe(resumeVariants.length);
     for (const v of resumeVariants) for (const slug of v.projects) expect(resumeProjects[slug], `${v.id}: ${slug}`).toBeDefined();
+    for (const v of resumeVariants) for (const slug of v.projects) expect(bulletsFor(v, slug).length, `${v.id}: ${slug}`).toBeGreaterThan(0);
     expect(variantForFocus('software').id).toBe('software');
+  });
+});
+
+describe('the cooler driver on the résumés', () => {
+  it('leads every version, worded for the role', () => {
+    for (const v of resumeVariants) expect(v.projects[0], v.id).toBe(DRIVER);
+    expect(new Set(resumeVariants.map((v) => v.driverBullets[0])).size).toBe(resumeVariants.length);
+  });
+  it('never claims what has not been verified on hardware', () => {
+    for (const v of resumeVariants) expect(v.driverBullets.join(' '), v.id).not.toMatch(/reboot|suspend|resume|Intel|all (Rock|ASRock)|syscall|DeviceAllow/i);
   });
 });
 
@@ -39,7 +50,7 @@ describe('orderProjects', () => {
     expect(orderProjects(general, null, available)).toEqual(general);
   });
   it('puts the role’s projects first and keeps the rest', () => {
-    expect(orderProjects(general, 'software', available)).toEqual(['pathway', 'pull-up', 'roadping', 'aarav-hyprland']);
+    expect(orderProjects(general, 'software', available)).toEqual(['pathway', 'pull-up', 'aarav-hyprland', 'roadping']);
     expect(orderProjects(general, 'it', available)).toEqual(['aarav-hyprland', 'wrenchai', 'pull-up', 'pathway', 'roadping']);
   });
   it('never drops a general project', () => {
