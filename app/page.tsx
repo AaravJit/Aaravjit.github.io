@@ -6,6 +6,7 @@ import FocusSelector from '../components/focus/FocusSelector';
 import Fv from '../components/focus/Fv';
 import LabPreview from '../components/LabPreview';
 import ProjectFeature from '../components/ProjectFeature';
+import Spotlight from '../components/Spotlight';
 import { ShotImage } from '../components/ProjectVisual';
 import RoleQualifications from '../components/RoleQualifications';
 import { LiveRange } from '../components/time/Live';
@@ -14,7 +15,7 @@ import { decisions } from '../data/decisions';
 import { notes } from '../data/notes';
 import { basisLabels, practice } from '../data/practice';
 import { buildDisclosure, profile } from '../data/profile';
-import { featuredProjects, projects } from '../data/projects';
+import { featuredProjects, projectBySlug, projects, spotlightSlug } from '../data/projects';
 import { generalEvidence, recruiterRoleOrder, resumeVariants } from '../data/resume';
 import { education, employment } from '../data/timeline';
 import { pageMeta } from '../lib/meta';
@@ -43,7 +44,7 @@ const TerminalShot = () => (
 );
 
 export default function Home() {
-  const inFeed = projects.filter((p) => p.brief && p.caseStudy);
+  const inFeed = projects.filter((p) => p.brief && p.caseStudy && p.slug !== spotlightSlug);
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
@@ -105,14 +106,18 @@ export default function Home() {
         </Fv>
       ))}
 
+      <section className="section" aria-labelledby="spotlight-title">
+        <div className="wrap"><Spotlight project={projectBySlug(spotlightSlug)} /></div>
+      </section>
+
       <section className="section" aria-labelledby="work-title">
         <div className="wrap">
-          <SectionHead title="Selected projects" id="work-title" link={{ href: '/work/', label: `All ${projects.length} projects` }}>
+          <SectionHead title="More selected projects" id="work-title" link={{ href: '/work/', label: `All ${projects.length} projects` }}>
             {buildDisclosure.short} <Link href="/about/#how-i-build">How I build</Link>
           </SectionHead>
           <FocusOrderedList
             className="features"
-            general={featuredProjects.map((p) => p.slug)}
+            general={featuredProjects.filter((p) => p.slug !== spotlightSlug).map((p) => p.slug)}
             items={Object.fromEntries(inFeed.map((p) => [p.slug, <ProjectFeature key={p.slug} project={p} />]))}
           />
         </div>

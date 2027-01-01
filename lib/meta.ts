@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 
 /** Preview cards are 1200 × 630 JPEGs built by scripts/build-og.mjs. */
-export type OgCard = 'default' | 'aarav-hyprland' | 'pull-up' | 'roadping' | 'pathway' | 'wrenchai';
+export type OgCard = 'default' | 'asrock-rock-digital-linux' | 'aarav-hyprland' | 'pull-up' | 'roadping' | 'pathway' | 'wrenchai';
 
 const cardAlt: Record<OgCard, string> = {
   default: 'Aarav Jit, cybersecurity student. IT support, systems, security and software.',
+  'asrock-rock-digital-linux': 'ASRock Rock Digital Linux Driver case study: an unofficial driver for a USB cooler display',
   'aarav-hyprland': 'Aarav Hyprland case study: a Linux desktop installer',
   'pull-up': 'Pull Up case study: a native iOS app with tested privacy rules',
   roadping: 'RoadPing case study: location privacy for a push-to-talk app',

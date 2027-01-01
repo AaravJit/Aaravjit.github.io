@@ -19,7 +19,7 @@ export const domains: Record<Domain, { title: string; summary: string }> = {
   },
   security: {
     title: 'Security and infrastructure',
-    summary: 'Authorization in the database, privacy by design, signed webhooks, rate limits and tested security findings.',
+    summary: 'Authorization in the database, privacy by design, least-privilege services, protocol analysis and tested security findings.',
   },
 };
 
@@ -70,10 +70,52 @@ export interface Project {
   caseStudy?: string;
   /** Real captures only. A project without one shows a labelled diagram instead. */
   shots?: readonly Shot[];
+  /** What was and wasn't confirmed on real hardware, for projects where that line matters. */
+  verified?: readonly string[];
+  unverified?: readonly string[];
   featured: boolean;
 }
 
 export const projects: readonly Project[] = [
+  {
+    slug: 'asrock-rock-digital-linux',
+    name: 'ASRock Rock Digital Linux Driver',
+    kicker: 'Unofficial Linux userspace driver for a USB cooler display',
+    summary: 'A native Linux service that shows the live CPU temperature on an ASRock Rock Digital liquid cooler. I worked out the USB protocol from the Windows utility, then tested the driver on my own cooler.',
+    stage: 'development',
+    statusLine: 'v0.1.0, experimental; works on my cooler',
+    domains: ['systems', 'security'],
+    period: { start: '2026-12', end: '2026-12' },
+    stack: ['Python standard library', 'USB HID', 'Linux hidraw', 'hwmon and k10temp', 'systemd', 'udev', 'Bash'],
+    role: 'Owner and developer, working with AI assistance. I did the hardware testing, troubleshooting and validation on my own machine.',
+    authorship: 'AI-assisted development. The hardware testing, troubleshooting and validation were mine.',
+    evidence: [
+      'The cooler returned a valid reply to all 10 temperature updates in the first hardware test (36–40°C).',
+      'The service runs as a temporary unprivileged user, and a udev rule gives its group access to this one USB device.',
+      'The protocol is documented byte by byte, including the reply fields that are still not understood.',
+      'Three unit tests cover packet encoding, sensor and device discovery, and reply handling with a timeout.',
+    ],
+    limitation: 'Confirmed on one cooler (Rock 360 Digital), one AMD CPU and Fedora Linux. Other Rock models and Intel CPUs are untested, and recovery after a reboot or suspend has not been verified.',
+    brief: {
+      problem: 'The cooler’s display gets its temperature from a Windows utility. I found no confirmed manufacturer support for it on Linux.',
+      contribution: 'Developed the driver with AI assistance, and did the testing, troubleshooting and validation on my own cooler.',
+      solution: 'A small Python service reads the CPU sensor and sends it to the display over USB, as an unprivileged user.',
+      result: 'All 10 updates in the first hardware test got a valid reply. Published under the MIT license.',
+    },
+    verified: [
+      '10 of 10 temperature updates answered in the first test',
+      'Fedora Linux with a Ryzen 5 5600X and a Rock 360 Digital',
+      'systemd service running unprivileged, at about 8.4 MB of RAM when observed at startup',
+    ],
+    unverified: [
+      'Recovery after a reboot or suspend',
+      'Other Rock models and Intel CPUs',
+    ],
+    repository: 'https://github.com/AaravJit/asrock-rock-digital-linux',
+    repositoryVisibility: 'public',
+    caseStudy: '/projects/asrock-rock-digital-linux/',
+    featured: true,
+  },
   {
     slug: 'aarav-hyprland',
     name: 'Aarav Hyprland',
@@ -312,6 +354,8 @@ export const projects: readonly Project[] = [
   },
 ];
 
+/** Leads the home page, above the other featured projects. */
+export const spotlightSlug = 'asrock-rock-digital-linux';
 export const featuredProjects = projects.filter((project) => project.featured);
 export const projectBySlug = (slug: string) => {
   const project = projects.find((item) => item.slug === slug);

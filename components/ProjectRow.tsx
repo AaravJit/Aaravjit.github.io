@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { Project } from '../data/projects';
-import ProjectVisual from './ProjectVisual';
+import ProjectVisual, { hasVisual } from './ProjectVisual';
 import { LiveRange } from './time/Live';
 import { external, Status } from './ui';
 
 /** One project on /work/: the brief facts, the evidence and the main limitation. */
 export default function ProjectRow({ project }: { project: Project }) {
   const title = project.caseStudy ? <Link href={project.caseStudy}>{project.name}</Link> : project.name;
-  const visual = project.shots?.length || project.slug === 'roadping';
+  const visual = hasVisual(project);
   return (
     <article className={visual ? 'project' : 'project project-plain'} id={project.slug} aria-labelledby={`${project.slug}-title`}>
       <header className="project-head">

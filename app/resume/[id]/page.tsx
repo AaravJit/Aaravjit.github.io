@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { profile } from '../../../data/profile';
-import { projectsNote, resumeProjects, resumeVariants } from '../../../data/resume';
+import { bulletsFor, projectsNote, resumeProjects, resumeVariants } from '../../../data/resume';
 import { education, employment } from '../../../data/timeline';
 import { describeRange } from '../../../lib/time/dates';
 import styles from './resume.module.css';
@@ -42,7 +42,7 @@ export default async function ResumePage({ params }: { params: Promise<{ id: str
         return (
           <div className={styles.entry} key={slug}>
             <p className={styles.row}><b>{project.name}</b><span><Url href={`https://${project.link}`} /> | {project.dates}</span></p>
-            <ul>{project.bullets.slice(0, index === 0 ? 3 : 2).map((b) => <li key={b}>{b}</li>)}</ul>
+            <ul>{bulletsFor(variant, slug).slice(0, index === 0 ? 3 : 2).map((b) => <li key={b}>{b}</li>)}</ul>
           </div>
         );
       })}

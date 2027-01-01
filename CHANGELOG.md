@@ -2,6 +2,13 @@
 
 Notable changes to the portfolio. Dates are in America/Los_Angeles.
 
+## Unreleased: ASRock Rock Digital Linux Driver (December 2026)
+
+- New case study for the cooler display driver: problem, investigation, protocol, architecture, implementation, security, and results split into verified on hardware, tested in software and not verified.
+- The driver leads the home page in its own section, with a data path diagram that runs across on wide screens and down on phones.
+- It also appears on the work, skills, recruiter, about and timeline pages and in the GitHub feed. It leads the project section of all four résumés, worded for each role.
+- Case study repository buttons now read "GitHub repository".
+
 ## Unreleased: redesign and content update (December 2026)
 
 ### Content

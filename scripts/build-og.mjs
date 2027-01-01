@@ -21,6 +21,7 @@ if (!existsSync(out)) { console.error('Build first: npm run build'); process.exi
 const phones = ['pull-up-live-drive', 'pull-up-summary', 'pull-up-meets'];
 const cards = {
   default: { title: 'Aarav Jit', text: 'Cybersecurity student looking for a first role in IT support, systems, security or software.', images: ['hyprland-terminal'], width: 560 },
+  'asrock-rock-digital-linux': { title: 'Rock Digital Linux Driver', text: 'An unofficial driver that puts the CPU temperature on a liquid cooler’s USB display.', figure: '/', selector: '.flow-compact .flow-steps', width: 400 },
   'aarav-hyprland': { title: 'Aarav Hyprland', text: 'A Linux desktop installer that detects the hardware, checks the config and backs up first.', images: ['hyprland-desktop'], width: 600 },
   'pull-up': { title: 'Pull Up', text: 'A native iOS app whose privacy rules are enforced and tested in the database.', images: phones, width: 640 },
   roadping: { title: 'RoadPing', text: 'Push-to-talk for nearby drivers. The server returns distance bands, not positions.', figure: '/projects/roadping/', width: 580 },
@@ -38,7 +39,7 @@ try {
     await page.goto(`${origin}${card.figure ?? '/'}`, { waitUntil: 'networkidle' });
     await page.evaluate(({ card, name }) => {
       const picture = card.figure
-        ? document.querySelector('.bands').outerHTML
+        ? document.querySelector(card.selector ?? '.bands').outerHTML
         : card.images.map((src) => `<img src="/img/${src}-${card.images.length > 1 ? 480 : 1280}.webp" alt="" onerror="this.onerror=null;this.src='/img/${src}-828.webp'">`).join('');
       document.body.innerHTML = `<div id="og"><div><h1>${card.title}</h1><p>${card.text}</p><p class="by">${name === 'default' ? 'aaravjit.github.io' : 'Case study by Aarav Jit'}</p></div><div class="pic${card.images?.length > 1 ? ' many' : ''}">${picture}</div></div>`;
       const style = document.createElement('style');
@@ -49,6 +50,7 @@ try {
         #og p { font-size: 27px; line-height: 1.32; color: var(--ink-2); margin-top: 24px; text-wrap: balance; }
         #og .by { color: var(--accent); font-size: 22px; }
         #og .pic img { width: 100%; border: 1px solid var(--line-strong); border-radius: 8px; }
+        #og .flow-steps { zoom: 0.86; }
         #og .many { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         #og .many img { border-radius: 18px; }`;
       document.head.append(style);

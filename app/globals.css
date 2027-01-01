@@ -276,6 +276,50 @@ figcaption a { color: var(--accent); }
   .contents:nth-child(even) .feature > .visual { order: 0; }
 }
 
+/* The lead project on the home page. */
+.spotlight { display: grid; gap: clamp(1.75rem, 3.5vw, 2.75rem); }
+.spotlight h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); letter-spacing: -0.02em; margin-top: 0.4rem; }
+.spotlight h2 a { text-decoration: none; }
+.spotlight h2 a:hover { color: var(--accent); }
+.spotlight header .feature-kicker { color: var(--accent); font-weight: 550; margin-top: 0; }
+.spotlight .actions { margin-top: 1.5rem; gap: 0.7rem 1.2rem; }
+.spotlight .brief, .spotlight .feature-stack { margin-top: 0; }
+.spotlight-body { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 1.75rem clamp(1.75rem, 4.5vw, 4rem); }
+.spotlight-body h3 { font-size: 1rem; margin-bottom: 0.7rem; }
+.spotlight-body .checklist { color: var(--ink-2); }
+.spotlight-body .checklist + h3 { margin-top: 1.4rem; }
+@media (max-width: 860px) { .spotlight-body { grid-template-columns: minmax(0, 1fr); } }
+
+/* Data path diagram: down in a narrow container, across in a wide one. */
+.flow { container-type: inline-size; }
+.flow-steps { list-style: none; display: grid; gap: 1.6rem; }
+.prose .flow-steps { padding: 0; gap: 1.6rem; }
+.flow-steps li { position: relative; display: grid; align-content: start; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; padding: 0.85rem 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-raised); line-height: 1.4; }
+.flow-steps b { color: var(--ink); font-size: 1.05rem; }
+.flow-layer, .flow-via { color: var(--ink-3); font-size: 0.88rem; }
+.flow-layer, .flow-detail { grid-column: 1 / -1; }
+.flow-via { grid-column: 1; overflow-wrap: anywhere; }
+.flow-value.flow-value { grid-column: 2; grid-row: 2 / span 2; align-self: center; padding: 0.25rem 0.5rem; color: var(--accent); font-size: 0.9rem; text-align: right; overflow-wrap: normal; }
+.flow-detail { color: var(--ink-2); font-size: 0.95rem; line-height: 1.5; margin-top: 0.4rem; }
+.flow-steps li + li::before { content: ''; position: absolute; left: 50%; top: calc(-1.6rem - 1px); width: 2px; height: 1.6rem; background: var(--line-strong); }
+.flow-steps li + li::after { content: ''; position: absolute; left: calc(50% - 4px); top: -8px; border: 5px solid transparent; border-top: 7px solid var(--line-strong); border-bottom: 0; }
+@container (max-width: 480px) { .flow-value.flow-value { max-width: 7.5rem; } }
+@container (min-width: 800px) {
+  .flow-compact .flow-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+  .flow-compact li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(2.5rem, auto) minmax(3.1rem, auto); padding: 0.85rem; }
+  .flow-compact .flow-value.flow-value { grid-column: 1; grid-row: auto; justify-self: start; max-width: 8.2rem; text-align: left; }
+  .flow-compact li + li::before { left: calc(-1.5rem - 1px); top: 50%; width: 1.5rem; height: 2px; }
+  .flow-compact li + li::after { left: -8px; top: calc(50% - 4px); border: 5px solid transparent; border-left: 7px solid var(--line-strong); border-right: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow[data-seen] li { animation: flow-step 0.9s var(--ease) both; }
+  .flow[data-seen] li:nth-child(2) { animation-delay: 0.35s; }
+  .flow[data-seen] li:nth-child(3) { animation-delay: 0.7s; }
+  .flow[data-seen] li:nth-child(4) { animation-delay: 1.05s; }
+  .flow[data-seen] li:nth-child(5) { animation-delay: 1.4s; }
+}
+@keyframes flow-step { 40% { border-color: var(--accent); background: var(--bg-hover); } }
+
 .domains { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.4rem 2rem; padding-block: 1.4rem; border-block: 1px solid var(--line); }
 .domains h2 { font-size: 1rem; }
 .domains ul { list-style: none; margin-top: 0.4rem; font-size: 0.95rem; }

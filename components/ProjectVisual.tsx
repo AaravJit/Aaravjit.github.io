@@ -1,7 +1,16 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import type { Project, Shot } from '../data/projects';
 import manifest from '../data/images.json';
 import BandsFigure from './BandsFigure';
+import RockFlow from './RockFlow';
+
+/** Projects drawn as a diagram because no real captures exist. */
+const figures: Readonly<Record<string, () => ReactNode>> = {
+  roadping: () => <BandsFigure />,
+  'asrock-rock-digital-linux': () => <RockFlow />,
+};
+export const hasVisual = (project: Project) => Boolean(project.shots?.length || figures[project.slug]);
 
 /** One real capture at its recorded size. */
 export function ShotImage({ shot, sizes, eager = false }: { shot: Pick<Shot, 'src' | 'alt'>; sizes: string; eager?: boolean }) {
@@ -9,9 +18,9 @@ export function ShotImage({ shot, sizes, eager = false }: { shot: Pick<Shot, 'sr
   return <Image src={shot.src} width={width} height={height} alt={shot.alt} sizes={sizes} {...(eager ? { loading: 'eager' as const, fetchPriority: 'high' as const } : {})} />;
 }
 
-/** The project's picture: real captures where they exist, a labelled diagram for RoadPing, else nothing. */
+/** The project's picture: real captures where they exist, a labelled diagram for some others, else nothing. */
 export default function ProjectVisual({ project }: { project: Project }) {
-  if (project.slug === 'roadping') return <BandsFigure />;
+  if (figures[project.slug]) return figures[project.slug]();
   const shots = project.shots;
   if (!shots?.length) return null;
   if (shots.length > 1) {
